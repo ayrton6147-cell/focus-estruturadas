@@ -114,6 +114,8 @@
 .unlock input{width:100%;max-width:340px;background:var(--nv3);border:1px solid var(--hl);border-radius:9px;padding:12px 14px;font-size:16px;color:var(--tx);font-family:inherit;outline:none;text-align:center}
 .unlock input:focus{border-color:var(--gd)}
 .unlock .uerr{font-size:11.5px;color:#e8a; display:none}
+.unlock .phint{font-size:11.5px;color:var(--gd-l);display:none;margin-top:-2px}
+.unlock .phint b{font-weight:600;letter-spacing:.3px}
 .consent{display:flex;align-items:flex-start;gap:8px;max-width:360px;font-size:11px;color:var(--tx2);line-height:1.5;text-align:left;cursor:pointer}
 .consent input{width:16px;height:16px;flex-shrink:0;margin-top:1px;accent-color:var(--gd);cursor:pointer}
 .consent a{color:var(--gd-l)}
@@ -187,6 +189,10 @@
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WA_TEAM='555195107857';
+/* Normalização de telefone para E.164 (+55 + DDD + número) */
+function phoneNat(raw){let d=(raw||'').replace(/\D/g,'').replace(/^0+/,'');if(d.startsWith('55')&&d.length>=12)d=d.slice(2);return d;}
+function normPhone(raw){const nat=phoneNat(raw);return nat?'+55'+nat:'';}
+function phoneValid(raw){const n=phoneNat(raw).length;return n===10||n===11;}
 function ph(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);try{parent.postMessage({focusFunil:'height',height:h},'*');}catch(e){}}
 
 /* =============================================================
@@ -430,8 +436,9 @@ function showResult(teaser){
         <div class="ut">Seu diagnóstico está pronto.</div>
         <div class="ud">Deixa seu WhatsApp pra liberar a recomendação completa e receber sua análise. Se fizer sentido pro seu momento, uma conversa sem compromisso com o time.</div>
         <input type="text" id="u-name" placeholder="Como prefere ser chamado? (opcional)">
-        <input type="tel" id="u-phone" placeholder="Seu WhatsApp (com DDD)">
-        <div class="uerr" id="u-err">Informe um número válido com DDD</div>
+        <input type="tel" id="u-phone" placeholder="DDD + número (ex.: 51 99999-9999)" oninput="QZ_phoneHint()">
+        <div class="phint" id="u-hint"></div>
+        <div class="uerr" id="u-err">Informe DDD + número (ex.: 51 99999-9999)</div>
         <label class="consent"><input type="checkbox" id="u-consent"><span>Autorizo a Focus Invest a entrar em contato comigo e concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e o tratamento dos meus dados conforme a LGPD.</span></label>
         <div class="uerr" id="u-cerr">É preciso autorizar o contato para liberar sua análise</div>
         <button class="btn-gold glow" onclick="QZ_unlock()">Liberar minha recomendação <i class="ti ti-lock-open" style="font-size:15px"></i></button>
@@ -453,12 +460,12 @@ window.QZ_unlock=()=>{
   const p=$('u-phone').value.trim();
   $('u-err').style.display='none';$('u-cerr').style.display='none';
   let ok=true;
-  if(p.replace(/\D/g,'').length<10){$('u-err').style.display='block';ok=false;}
+  if(!phoneValid(p)){$('u-err').style.display='block';ok=false;}
   if(!$('u-consent').checked){$('u-cerr').style.display='block';ok=false;}
   if(!ok)return;
   let n=$('u-name').value.trim().replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
   if(n&&n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-  lead={name:n||'Investidor',phone:p,consent:true};
+  lead={name:n||'Investidor',phone:normPhone(p),phoneRaw:p,consent:true};
   captureLead({nome:lead.name,whatsapp:lead.phone,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
   $('lockedc').classList.remove('blurred');
@@ -477,6 +484,7 @@ window.QZ_go=perfil=>{
   location.href='agendamento.html?'+new URLSearchParams(params).toString();
 };
 window.QZ_video=()=>{window.open('https://focusinvestimentos.com/estruturadas/','_blank');};
+window.QZ_phoneHint=()=>{const el=$('u-hint');if(!el)return;const v=$('u-phone').value;if(phoneValid(v)){el.innerHTML='Vamos registrar como: <b>'+normPhone(v)+'</b>';el.style.display='block';$('u-err').style.display='none';}else{el.style.display='none';}};
 window.QZ_editar=()=>{$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';cur=Q.length-1;ans=false;render();ph();};
 window.QZ_reset=()=>{resetState();$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';render();ph();};
 window.QZ_save=()=>{
