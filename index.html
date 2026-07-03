@@ -144,7 +144,16 @@
 .botrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
 
 .foot{border-top:1px solid var(--hl);margin-top:6px;padding:20px 1.5rem 22px;text-align:center}
-.foot img{height:26px;opacity:.7;margin-bottom:12px}
+.foot img{height:46px;width:auto;max-width:230px;opacity:.95;margin-bottom:14px;image-rendering:-webkit-optimize-contrast}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.navspace{flex:1}
+.btn-back{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--tx2);background:none;border:1px solid var(--hl);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-back:hover{border-color:var(--gd);color:var(--gd-l)}
+.navrow .btn-gold{margin-left:auto}
+.briefdiag{background:var(--nv);border:1px solid var(--hl);border-radius:12px;padding:15px 16px;margin:6px 0 16px;text-align:left}
+.bd-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--tx);line-height:1.55;padding:5px 0}
+.bd-row i{color:var(--gd);font-size:16px;flex-shrink:0;margin-top:1px}
+.bd-row b{color:#fff;font-weight:600}
 .foot .flinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .foot .flinks a{font-size:12px;color:var(--gd-l);text-decoration:none}
 .foot .flinks a:hover{text-decoration:underline}
@@ -157,7 +166,6 @@
 
 <div class="QZ" id="qz">
   <div class="stage">
-    <div class="topbar"><img src="assets/logo-focus.png" alt="Focus Invest"></div>
     <div class="head">
       <div class="eye">DIAGNÓSTICO DE OPERAÇÕES ESTRUTURADAS</div>
       <h1 id="h1">Operar na bolsa com risco zero parece bom demais pra ser verdade — e você está certo em desconfiar. Me dá 1 minuto e eu te mostro, com 3 operações reais, por que dá pra controlar o risco de verdade.</h1>
@@ -168,17 +176,15 @@
     <div class="pb"><div class="pf" id="prog" style="width:0%"></div></div>
     <div class="body">
       <div id="qa"></div>
-      <div class="nr"><button class="btn-gold" id="nxt" onclick="QZ_advance()">Próxima <i class="ti ti-arrow-right"></i></button></div>
       <div id="ra" style="display:none"></div>
     </div>
     <div class="foot">
-      <img src="assets/logo-focus.png" alt="Focus Invest">
+      <img src="assets/logo-focus-large.png" alt="Focus Invest">
       <div class="flinks">
         <a href="https://focusinvestimentos.com/" target="_blank" rel="noopener">Site</a>
         <a href="https://focusinvestimentos.com/contato/" target="_blank" rel="noopener">Contato</a>
         <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>
       </div>
-      <div class="lgpd">Seus dados são tratados conforme a nossa <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018). Ao enviar seus dados, você autoriza o contato da Focus Invest.</div>
       <div class="legal">A Focus Invest Agente Autônomo de Investimentos Ltda, inscrita sob o CNPJ 08.924.617/0001-05 é uma empresa de Assessoria de Investimento devidamente registrada na Comissão de Valores Mobiliários na forma da Resolução CVM 178/23 (“Sociedade”), que mantém contrato de distribuição de produtos financeiros com a XP Investimentos Corretora de Câmbio, Títulos e Valores Mobiliários S.A. (“XP”) e pode, por conta e ordem dos seus clientes, operar no mercado de capitais segundo a legislação vigente. Na forma da legislação da CVM, o Assessor de Investimento não pode administrar ou gerir o patrimônio de investidores. O investimento em ações é um investimento de risco e rentabilidade passada não é garantia de rentabilidade futura. Na realização de operações com derivativos existe a possibilidade de perdas superiores aos valores investidos, podendo resultar em significativas perdas patrimoniais. A Sociedade poderá exercer atividades complementares relacionadas aos mercados financeiro, securitário, de previdência e capitalização, desde que não conflitem com a atividade de assessoria de investimentos, podendo ser realizada por meio da pessoa jurídica acima descrita ou por meio de pessoa jurídica terceira. Todas as atividades são prestadas mantendo a devida segregação e em cumprimento ao quanto previsto nas regras da CVM ou de outros órgãos reguladores e autorreguladores. Para informações e dúvidas sobre produtos, contate seu assessor de investimentos. Para reclamações, contate a Ouvidoria da XP pelo telefone 0800 722 3730.</div>
     </div>
   </div>
@@ -252,15 +258,23 @@ const Q=[
   q:'Quando te falam em proteger 100% do seu capital na bolsa, o que passa pela sua cabeça?',
   sub:null,
   opts:['Parece bom demais pra ser verdade','Já ouvi falar, mas não sei como funciona','Sei que existe e quero fazer melhor','Já uso esse tipo de estrutura'],
-  apply:i=>{D.idx.T6=i;D.fam=(D.fam||0);D.fam+=[0,0,1,2][i];},
-  bastidor:'Eu ouço "parece bom demais" o tempo todo — por isso eu não peço pra você acreditar, eu mostro. No Banco do Brasil, dava pra ter 100% do capital protegido e ainda capturar 40% da alta. É matemática, não promessa. Capital protegido quer dizer que, no vencimento, você recebe pelo menos o que investiu — a proteção é montada com derivativos, não depende de governo nem da corretora.',
+  bastidor:[
+    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil dava pra ter 100% do capital protegido e ainda capturar 40% da alta. É matemática, não promessa.',
+    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que, no vencimento, você recebe pelo menos o que investiu. No Banco do Brasil deu pra proteger 100% e ainda pegar 40% da alta, tudo montado com derivativos.',
+    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção total com participação na alta — no Banco do Brasil foram 100% protegidos e 40% de captura. O jogo passa a ser calibrar o teto ao seu objetivo.',
+    'Perfeito, você já é do clube. Aí a conversa sobe de nível: em vez de proteção básica, otimizamos teto e custo — como no Banco do Brasil (100% protegido, 40% de upside), ajustando cada parâmetro ao que você quer.'
+  ],
   nextLabel:'Próxima'},
  {id:'T7',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 8 de 8',
   q:'Se desse pra montar uma proteção que impede sua posição de virar pó numa quebra, você usaria?',
   sub:null,
   opts:['Com certeza, é exatamente o que procuro','Provavelmente sim, se eu entender bem','Talvez, preciso ver funcionando','Não sei, ainda tenho dúvidas'],
-  apply:i=>{D.idx.T7=i;D.t7bonus=[5,3,1,0][i];D.fam=(D.fam||0);D.fam+=[2,2,1,0][i];},
-  bastidor:'Lembra da Americanas? Quem estava posicionado com estrutura não virou pó — a proteção segurou o capital. É esse tipo de rede que a gente monta antes, não depois. Proteger primeiro, capturar a alta depois.',
+  bastidor:[
+    'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com estrutura não virou pó — a proteção segurou o capital. A gente monta essa rede antes, nunca depois.',
+    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada não viu a posição virar pó. Proteger primeiro, capturar a alta depois.',
+    'Ver funcionando é o que convence de verdade. Então olha a Americanas: despencou, e quem estava protegido preservou o capital enquanto o resto virou pó. É esse chão que a estrutura te dá.',
+    'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura impediu a posição de virar pó. Não é sobre adivinhar a quebra, é sobre estar protegido quando ela vem.'
+  ],
   nextLabel:'Ver meu diagnóstico'}
 ];
 const PROG=[22,38,52,66,80,90,96,100];
@@ -295,41 +309,40 @@ function render(){
   const q=Q[cur],L=['A','B','C','D'],a=$('qa');
   a.classList.remove('fade-in');void a.offsetWidth;a.classList.add('fade-in');
   const prev=D.idx[q.id];
+  const answered=prev!==undefined;
+  const nextLabel=q.nextLabel||'Avançar';
   a.innerHTML=`<div class="card">
-    ${cur>0?`<button class="backbtn" onclick="QZ_back()"><i class="ti ti-arrow-left" style="font-size:14px"></i> Voltar</button>`:''}
     <div class="itoast" id="itoast"><i class="ti ti-bulb"></i><span id="itxt"></span></div>
     <span class="qtag ${q.tag}">${q.tagtxt}</span>
     <div class="qt">${q.q}</div>${q.sub?`<div class="qs">${q.sub}</div>`:''}
     <div class="opts">${q.opts.map((o,i)=>`<button class="ob ${prev===i?'sel':''}" data-i="${i}" onclick="QZ_pick(${i})"><span class="le">${prev===i?'<i class="ti ti-check"></i>':L[i]}</span><span>${o}</span></button>`).join('')}</div>
-    ${q.tipo==='crenca'?`<div class="ex" id="ex" style="${prev!==undefined?'display:block':''}"><div class="who"><i class="ti ti-quote"></i>André Momberger</div><span id="extxt">${prev!==undefined?q.bastidor:''}</span><div class="calib">Não tem resposta certa aqui — isso só calibra o tom da sua recomendação. A maioria erra, e tudo bem.</div></div>`:''}
+    ${q.tipo==='crenca'?`<div class="ex" id="ex" style="display:${answered?'block':'none'}"><div class="who"><i class="ti ti-quote"></i>André Momberger</div><span id="extxt">${answered?q.bastidor[prev]:''}</span><div class="calib">Não tem resposta certa aqui — isso só calibra o tom da sua recomendação. A maioria erra, e tudo bem.</div></div>`:''}
+    <div class="navrow">
+      ${cur>0?`<button class="btn-back" onclick="QZ_back()"><i class="ti ti-arrow-left" style="font-size:14px"></i> Voltar</button>`:'<span class="navspace"></span>'}
+      <button class="btn-gold" id="nxt" onclick="QZ_advance()" ${answered?'':'disabled'}>${nextLabel} <i class="ti ti-arrow-right"></i></button>
+    </div>
   </div>`;
-  if(q.tipo==='crenca'&&prev!==undefined){$('nxt').innerHTML=`${q.nextLabel} <i class="ti ti-arrow-right"></i>`;$('nxt').style.display='inline-flex';}
-  else $('nxt').style.display='none';
+  if(answered && q.tipo!=='crenca' && q.insights && q.insights[prev] && !RM){$('itxt').textContent=q.insights[prev];$('itoast').classList.add('show');}
   ans=false;ph();
 }
 
 window.QZ_pick=i=>{
-  if(ans)return;
   const q=Q[cur];
-  if(q.tipo==='crenca'){
-    ans=true;q.apply(i);
-    document.querySelectorAll('.ob').forEach(b=>{b.classList.add('lk');b.classList.remove('sel');if(+b.dataset.i===i)b.classList.add('sel')});
-    $('extxt').textContent=q.bastidor;$('ex').style.display='block';
-    $('nxt').innerHTML=`${q.nextLabel} <i class="ti ti-arrow-right"></i>`;$('nxt').style.display='inline-flex';ph();
-  }else{
-    ans=true;q.apply(i);
-    document.querySelectorAll('.ob').forEach(b=>{b.classList.add('lk');b.classList.remove('sel');if(+b.dataset.i===i)b.classList.add('sel')});
-    const ins=q.insights?q.insights[i]:null;
-    if(ins&&!RM){$('itxt').textContent=ins;$('itoast').classList.add('show');ph();setTimeout(QZ_advance,1150);}
-    else setTimeout(QZ_advance,400);
-  }
+  D.idx[q.id]=i; if(q.apply)q.apply(i);
+  document.querySelectorAll('.ob').forEach(b=>{const bi=+b.dataset.i;b.classList.toggle('sel',bi===i);b.querySelector('.le').innerHTML=bi===i?'<i class="ti ti-check"></i>':['A','B','C','D'][bi];});
+  if(q.tipo==='crenca'){ $('extxt').textContent=q.bastidor[i]; $('ex').style.display='block'; $('itoast').classList.remove('show'); }
+  else { const ins=q.insights?q.insights[i]:null; if(ins&&!RM){$('itxt').textContent=ins;$('itoast').classList.add('show');} else $('itoast').classList.remove('show'); }
+  const nx=$('nxt'); if(nx)nx.disabled=false;
+  ph();
 };
-window.QZ_advance=()=>{ if(cur<Q.length-1){cur++;render();} else showResult(true); };
+window.QZ_advance=()=>{ if(cur<Q.length-1){cur++;render();} else showResult(); };
 window.QZ_back=()=>{ if(cur>0){cur--;render();} };
 
+function t7bonus(){return [5,3,1,0][D.idx.T7??3];}
+function famVal(){return [0,0,1,2][D.idx.T6??0]+[2,2,1,0][D.idx.T7??3];}
 function classify(){
   const CAP=((D.capBase/4)*0.5+(D.capAloc/4)*0.5)*100;
-  const INT=Math.min(100,D.intSc+D.t7bonus);
+  const INT=Math.min(100,D.intSc+t7bonus());
   const DOR=D.dorScore;
   const SOF=((D.expSc/4)*0.5+(D.advSc/4)*0.5)*100;
   const score=Math.round(W_INT*INT+W_CAP*CAP+W_DOR*DOR+W_SOF*SOF);
@@ -358,7 +371,7 @@ const ADVL=['Sem assessor','Insatisfeito com assessor','Com assessor, quer mais'
 const OBJL=['Proteger o capital','Acertar o timing','Fazer o capital render','Ter orientação real'];
 const TKL=['Até R$ 50 mil','R$ 50–150 mil','R$ 150–500 mil','Acima de R$ 500 mil'];
 const TML=['Imediato','30–60 dias','Estudando','Pesquisando'];
-function famLabel(){return D.fam>=3?'Avançado':D.fam>=1?'Informado':'Iniciado';}
+function famLabel(){const f=famVal();return f>=3?'Avançado':f>=1?'Informado':'Iniciado';}
 function caseFor(){
   if(D.dorKey==='protecao')return{p:'quando Lojas Americanas desabou, quem estava com a estrutura certa não viu a posição virar pó — a proteção segurou o capital. É esse chão que a proteção te dá.'};
   if(D.dorKey==='timing')return{p:'em Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois — sem precisar acertar o timing no olho.'};
@@ -366,11 +379,35 @@ function caseFor(){
 }
 
 let R=null;
-function showResult(teaser){
+function showResult(){
   R=classify();const arch=archetype();
   steps(true);$('prog').style.width='100%';$('pmc').textContent='Diagnóstico pronto';$('pmn').textContent='';
-  $('qa').style.display='none';$('nxt').style.display='none';
-  const nm=lead.name?lead.name.split(' ')[0]:'';
+  $('qa').style.display='none';$('ra').style.display='block';
+  if(D.capBase<3){renderUnqualified(arch);return;}  // < R$100 mil: não qualificado
+  renderQualified(arch);
+}
+function renderUnqualified(arch){
+  const obj=(OBJL[D.idx.T0??0]||'').toLowerCase();
+  const r=$('ra');r.classList.add('fade-in');
+  r.innerHTML=`<div class="card res">
+    <div class="rtop">
+      <div class="seal"><i class="ti ${arch.icon}" style="font-size:15px;color:var(--gd)"></i><span class="lab">Seu perfil:</span><span class="arch">${arch.name}</span></div>
+      <h2>Obrigado por responder — e vou ser honesto com você.</h2>
+      <div class="anchor">As operações estruturadas ganham tração a partir de <b>R$ 100 mil investidos</b>. Abaixo disso, o custo-benefício ainda não fecha — e eu prefiro te dizer isso a te empurrar algo que não faz sentido pro seu momento.</div>
+    </div>
+    <div class="briefdiag">
+      <div class="bd-row"><i class="ti ti-target"></i><span>Seu foco hoje: <b>${obj}</b>.</span></div>
+      <div class="bd-row"><i class="ti ti-trending-up"></i><span>O melhor caminho por enquanto é continuar construindo patrimônio com consistência.</span></div>
+      <div class="bd-row"><i class="ti ti-door-enter"></i><span>Quando cruzar os R$ 100 mil, essas estruturas passam a fazer muito sentido — e a porta vai estar aberta.</span></div>
+    </div>
+    <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Assistir o vídeo do André, sem pressa</button></div>
+    <div class="antihype">Aqui ninguém promete retorno nem risco zero de verdade. A gente mostra como controlar o risco, com método.</div>
+    <div class="botrow"><button class="discreet" onclick="QZ_reset()"><i class="ti ti-refresh" style="font-size:13px;vertical-align:-2px"></i> Refazer</button></div>
+  </div>`;
+  ph();
+}
+function renderQualified(arch){
+  const teaser=true;
   const capV=R.CAP>=66?'Alta':R.CAP>=33?'Média':'Inicial';
   const intV=R.INT>=75?'Imediata':R.INT>=40?'30–60 dias':'Explorando';
   const necV=R.DOR>=75?'Alta':R.DOR>=50?'Média':'Baixa';
@@ -379,21 +416,17 @@ function showResult(teaser){
   const colN=R.DOR>=75?'var(--ok)':R.DOR>=50?'var(--gd)':'#d99a3a';
   const cs=caseFor();
   let anchor;
-  if(R.tier==='prioritario'&&D.dorKey==='protecao')anchor=`${nm}, o seu problema nunca foi a bolsa — foi operar sem proteção. Isso a gente resolve numa conversa.`;
-  else if(R.tier==='prioritario'||R.tier==='qualificado')anchor='Você tem com o que trabalhar e a dor certa. Falta só montar a estrutura no seu tamanho.';
-  else if(R.tier==='aquecendo')anchor='Falta um passo — e ele é mais sobre o seu momento do que sobre você.';
-  else anchor='Quando chegar lá, a porta vai estar aberta. Sem pressa.';
-  const videoBtn=`<button class="btn-ghost" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Ver o vídeo do André</button>`;
+  if(D.dorKey==='protecao')anchor='O seu problema nunca foi a bolsa — foi operar sem proteção. Isso a gente resolve numa conversa.';
+  else if(D.dorKey==='timing')anchor='Seu ponto é o timing — e é exatamente isso que a estrutura resolve, sem você precisar adivinhar o mercado.';
+  else anchor='Você tem com o que trabalhar e a dor certa. Falta só montar a estrutura no seu tamanho.';
 
   const lockedInner=`
-    ${R.tier==='construcao'?`<div class="coolsub">Essas operações ganham tração a partir de R$ 100 mil alocáveis. Mesmo assim, preparei uma análise pra você — e quando chegar lá, você vai estar pronto.</div>`:''}
     <div class="report-cta">
-      <h4><i class="ti ti-file-analytics" style="font-size:16px;color:var(--gd);vertical-align:-2px"></i> Sua análise completa está pronta</h4>
-      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos. Veja agora e receba no seu WhatsApp.</p>
+      <h4><i class="ti ti-file-analytics" style="font-size:16px;color:var(--gd);vertical-align:-2px"></i> Sua análise completa está liberada</h4>
+      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos. Veja agora — e você também recebe no seu WhatsApp.</p>
       <div class="rrow">
         <button class="btn-gold glow" onclick="QZ_report()">Ver minha análise completa <i class="ti ti-arrow-right"></i></button>
         <button class="btn-ghost" onclick="QZ_wa()"><i class="ti ti-brand-whatsapp" style="font-size:16px"></i> Receber no WhatsApp</button>
-        ${(R.tier==='construcao'||R.tier==='aquecendo')?videoBtn:''}
       </div>
     </div>
     <div class="casebox">
@@ -428,7 +461,7 @@ function showResult(teaser){
       <div class="mt"><div class="ml"><i class="ti ti-wallet" style="font-size:13px"></i> Capacidade</div><div class="mv">${capV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.CAP)}" style="background:${colC}"></div></div></div>
       <div class="mt"><div class="ml"><i class="ti ti-flame" style="font-size:13px"></i> Intenção</div><div class="mv">${intV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.INT)}" style="background:${colI}"></div></div></div>
       <div class="mt"><div class="ml"><i class="ti ti-target" style="font-size:13px"></i> Sua necessidade</div><div class="mv">${necV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.DOR)}" style="background:${colN}"></div></div></div>
-      <div class="mt"><div class="ml"><i class="ti ti-book" style="font-size:13px"></i> Jornada de aprendizado</div><div class="mv">${famLabel()}</div><div class="mbar"><div class="mbf" data-w="${D.fam>=3?100:D.fam>=1?60:30}" style="background:var(--gd)"></div></div></div>
+      <div class="mt"><div class="ml"><i class="ti ti-book" style="font-size:13px"></i> Jornada de aprendizado</div><div class="mv">${famLabel()}</div><div class="mbar"><div class="mbf" data-w="${famVal()>=3?100:famVal()>=1?60:30}" style="background:var(--gd)"></div></div></div>
     </div>
     <div class="lockedz">
       <div class="lockedc ${teaser?'blurred':''}" id="lockedc">${lockedInner}</div>
@@ -470,13 +503,15 @@ window.QZ_unlock=()=>{
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
   $('lockedc').classList.remove('blurred');
   const nm=lead.name.split(' ')[0];
-  $('reshead').innerHTML=({prioritario:`${nm}, seu perfil é <em>exatamente</em> para quem essas estruturas foram desenhadas.`,qualificado:`${nm}, faz <em>total sentido</em> essas estruturas entrarem no seu radar.`,aquecendo:`${nm}, você está no <em>caminho certo</em> — falta pouco pra fazer sentido completo.`,construcao:`${nm}, vou ser honesto: <em>ainda não é a sua hora</em> — e eu prefiro te dizer isso a te empurrar algo.`})[R.tier];
+  $('reshead').innerHTML = R.tier==='prioritario'
+    ? `${nm}, seu perfil é <em>exatamente</em> para quem essas estruturas foram desenhadas.`
+    : `${nm}, faz <em>total sentido</em> essas estruturas entrarem no seu radar.`;
   $('resanchor').style.display='';
   const res=$('ra').querySelector('.res');
   if(!res.querySelector('.botrow')){const bd=document.createElement('div');bd.className='botrow';bd.innerHTML=`<button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button>`;res.appendChild(bd);}
   setTimeout(ph,450);
 };
-function reportParams(){return new URLSearchParams({n:lead.name||'Investidor',w:lead.phone||'',tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(D.fam||0)}).toString();}
+function reportParams(){return new URLSearchParams({n:lead.name||'Investidor',w:lead.phone||'',tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
 window.QZ_report=()=>{window.open('relatorio.html?'+reportParams(),'_blank');};
 window.QZ_wa=()=>{const nm=(lead.name||'Investidor').split(' ')[0];const arch=archetype().name;const msg=encodeURIComponent(`Olá! Fiz o diagnóstico de operações estruturadas. Meu perfil: ${arch}. Sou o(a) ${nm} e quero receber minha análise completa.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
 window.QZ_go=perfil=>{
