@@ -276,9 +276,9 @@ const Q=[
   sub:null,
   opts:['Parece bom demais pra ser verdade','Já ouvi falar, mas não sei como funciona','Sei que existe e quero fazer melhor','Já uso esse tipo de estrutura'],
   bastidor:[
-    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil, a estrutura protegia o capital na queda e ainda capturava até 40% da alta. Cenários desenhados antes de entrar — não promessa.',
-    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que a estrutura é desenhada para, no vencimento, você receber pelo menos o que investiu. Foi assim no Banco do Brasil: proteção na queda e captura de até 40% da alta.',
-    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção com participação na alta — no Banco do Brasil, o desenho protegia o capital e capturava até 40% da subida. O jogo passa a ser calibrar o teto ao seu objetivo.',
+    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil, a estrutura protegia o capital na queda e ainda capturava boa parte da alta. Cenários desenhados antes de entrar — não promessa.',
+    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que a estrutura é desenhada para, no vencimento, você receber pelo menos o que investiu. Foi assim no Banco do Brasil: proteção na queda e captura de boa parte da alta.',
+    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção com participação na alta — no Banco do Brasil, o desenho protegia o capital e capturava boa parte da subida. O jogo passa a ser calibrar o teto ao seu objetivo.',
     'Perfeito, você já conhece o instrumento. Aí a conversa muda de patamar: em vez de proteção básica, otimizamos teto e custo — como no caso do Banco do Brasil — ajustando cada parâmetro ao que você quer.'
   ],
   nextLabel:'Próxima'},
@@ -288,7 +288,7 @@ const Q=[
   opts:['Com certeza, é exatamente o que procuro','Provavelmente sim, se eu entender bem','Talvez, preciso ver funcionando','Não sei, ainda tenho dúvidas'],
   bastidor:[
     'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com a estrutura montada preservou o capital conforme os parâmetros da operação. A gente monta essa rede antes, nunca depois.',
-    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada preservou a posição, enquanto a ação despencou de R$ 13 para menos de R$ 1. Proteger primeiro, capturar a alta depois.',
+    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada preservou a posição, enquanto a ação despencou mais de 90%. Proteger primeiro, capturar a alta depois.',
     'Ver funcionando é o que convence de verdade. Dois casos reais: na Americanas, quem tinha a proteção montada preservou o capital enquanto a ação despencava; na Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois. Mesma lógica, situações diferentes.',
     'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura preservou o capital de quem a tinha montado. Não é sobre adivinhar a queda, é sobre estar protegido quando ela vem.'
   ],
@@ -397,7 +397,7 @@ function famLabel(){const f=famVal();return f>=3?'Avançado':f>=1?'Informado':'I
 function caseFor(){
   if(D.dorKey==='protecao')return{p:'quando Lojas Americanas desabou, quem estava com a estrutura montada preservou o capital, conforme os parâmetros da operação. É esse chão que a proteção pode te dar.'};
   if(D.dorKey==='timing')return{p:'em Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois — sem precisar acertar o timing no olho.'};
-  return{p:'em Banco do Brasil, a estrutura protegia o capital na queda e capturava até 40% da alta, nos parâmetros desenhados — com o time montando, você não precisa entender a mecânica.'};
+  return{p:'em Banco do Brasil, a estrutura protegia o capital na queda e capturava boa parte da alta, nos parâmetros desenhados — com o time montando, você não precisa entender a mecânica.'};
 }
 
 let R=null;
