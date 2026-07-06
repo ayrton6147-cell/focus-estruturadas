@@ -113,7 +113,7 @@
 .unlock .ud{font-size:12.5px;color:var(--tx2);text-align:center;line-height:1.55;max-width:380px}
 .unlock input{width:100%;max-width:340px;background:var(--nv3);border:1px solid var(--hl);border-radius:9px;padding:12px 14px;font-size:16px;color:var(--tx);font-family:inherit;outline:none;text-align:center}
 .unlock input:focus{border-color:var(--gd)}
-.unlock .uerr{font-size:11.5px;color:#e8a; display:none}
+.unlock .uerr{font-size:11.5px;color:#f28b8b;display:none}
 .unlock .phint{font-size:11.5px;color:var(--gd-l);display:none;margin-top:-2px}
 .unlock .phint b{font-weight:600;letter-spacing:.3px}
 .consent{display:flex;align-items:flex-start;gap:8px;max-width:360px;font-size:11px;color:var(--tx2);line-height:1.5;text-align:left;cursor:pointer}
@@ -159,11 +159,13 @@
 .foot .flinks a:hover{text-decoration:underline}
 .foot .lgpd{font-size:11px;color:var(--tx2);line-height:1.5;max-width:520px;margin:0 auto 12px}
 .foot .lgpd a{color:var(--gd-l)}
-.foot .legal{font-size:9.5px;color:var(--tx2);opacity:.6;line-height:1.5;text-align:justify}
+.foot .legal{font-size:11px;color:var(--tx2);opacity:.85;line-height:1.55;text-align:left}
+.QZ button:focus-visible,.QZ input:focus-visible,.QZ a:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 @media (max-width:480px){.sp-t{display:none}.head h1{font-size:16.5px}.foot .legal{text-align:left}}
 @media (prefers-reduced-motion:reduce){.fade-in,.seal,.mt,.fit .fbf,.mbf,.btn-gold.glow,.ob.sel .le{animation:none!important;transition:none!important}.lockedc.blurred{filter:none}.mt{opacity:1;transform:none}}
 </style>
 
+<noscript><div style="max-width:680px;margin:0 auto;background:#123245;color:#fff;font-family:Poppins,sans-serif;border-radius:16px;padding:28px;text-align:center">Este diagnóstico precisa de JavaScript. Se preferir, fale direto com o time da Focus: <a href="https://focusinvestimentos.com/contato/" style="color:#bfa174">focusinvestimentos.com/contato</a></div></noscript>
 <div class="QZ" id="qz">
   <div class="stage">
     <div class="head">
@@ -208,7 +210,13 @@ function ph(){var h=Math.max(document.documentElement.scrollHeight,document.body
    - RD Station Forms/Conversions API, webhook, ou dataLayer/GTM.
    O objeto `payload` já vem pronto com todos os campos do lead.
    ============================================================= */
+/* Eventos de funil (analytics) — medem drop-off ANTES da captura */
+function track(evt,data){
+  try{ window.dispatchEvent(new CustomEvent('focus:'+evt,{detail:data||{}})); }catch(e){}
+  try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:'focus_'+evt},data||{})); }catch(e){}
+}
 function captureLead(payload){
+  if(captureLead.done)return; captureLead.done=true;
   try{ window.dispatchEvent(new CustomEvent('focus:lead',{detail:payload})); }catch(e){}
   try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:'focus_lead'},payload)); }catch(e){}
   // Exemplo RD Station (descomentar e ajustar quando integrar):
@@ -247,7 +255,7 @@ const Q=[
   sub:'É só uma hipótese — ajuda a desenhar a estrutura no tamanho certo.',
   opts:['Até R$ 50 mil','Entre R$ 50 e R$ 150 mil','Entre R$ 150 e R$ 500 mil','Acima de R$ 500 mil'],
   apply:i=>{D.idx.T4=i;D.capAloc=[0,2,3,4][i];},
-  insights:['Anotado. Esse é o tamanho que a gente usa pra calibrar a estrutura — nem mais, nem menos.','Anotado. Esse é o tamanho que a gente usa pra calibrar a estrutura — nem mais, nem menos.','Anotado. Esse é o tamanho que a gente usa pra calibrar a estrutura — nem mais, nem menos.','Anotado. Esse é o tamanho que a gente usa pra calibrar a estrutura — nem mais, nem menos.']},
+  insights:['Anotado. Nesse tamanho, a estrutura começa enxuta — e cresce junto com você.','Anotado. Essa faixa já permite uma estrutura de proteção bem calibrada.','Bom tamanho de trabalho: dá pra desenhar proteção e upside com folga de parâmetros.','Nesse porte, dá pra montar mais de uma estrutura em paralelo — proteção e captura ao mesmo tempo.']},
  {id:'T5',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 6 de 8',
   q:'Se fizer sentido pra você, quando gostaria de começar?',
   sub:'Sem compromisso — é só pra entender o seu momento.',
@@ -259,21 +267,21 @@ const Q=[
   sub:null,
   opts:['Parece bom demais pra ser verdade','Já ouvi falar, mas não sei como funciona','Sei que existe e quero fazer melhor','Já uso esse tipo de estrutura'],
   bastidor:[
-    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil dava pra ter 100% do capital protegido e ainda capturar 40% da alta. É matemática, não promessa.',
-    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que, no vencimento, você recebe pelo menos o que investiu. No Banco do Brasil deu pra proteger 100% e ainda pegar 40% da alta, tudo montado com derivativos.',
-    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção total com participação na alta — no Banco do Brasil foram 100% protegidos e 40% de captura. O jogo passa a ser calibrar o teto ao seu objetivo.',
-    'Perfeito, você já é do clube. Aí a conversa sobe de nível: em vez de proteção básica, otimizamos teto e custo — como no Banco do Brasil (100% protegido, 40% de upside), ajustando cada parâmetro ao que você quer.'
+    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil, a estrutura protegia o capital na queda e ainda capturava até 40% da alta. Cenários desenhados antes de entrar — não promessa.',
+    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que a estrutura é desenhada para, no vencimento, você receber pelo menos o que investiu. Foi assim no Banco do Brasil: proteção na queda e captura de até 40% da alta.',
+    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção com participação na alta — no Banco do Brasil, o desenho protegia o capital e capturava até 40% da subida. O jogo passa a ser calibrar o teto ao seu objetivo.',
+    'Perfeito, você já conhece o instrumento. Aí a conversa muda de patamar: em vez de proteção básica, otimizamos teto e custo — como no caso do Banco do Brasil — ajustando cada parâmetro ao que você quer.'
   ],
   nextLabel:'Próxima'},
  {id:'T7',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 8 de 8',
-  q:'Se desse pra montar uma proteção que impede sua posição de virar pó numa quebra, você usaria?',
+  q:'Se desse pra montar uma proteção que ajuda a limitar a perda quando uma ação desaba, você usaria?',
   sub:null,
   opts:['Com certeza, é exatamente o que procuro','Provavelmente sim, se eu entender bem','Talvez, preciso ver funcionando','Não sei, ainda tenho dúvidas'],
   bastidor:[
-    'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com estrutura não virou pó — a proteção segurou o capital. A gente monta essa rede antes, nunca depois.',
-    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada não viu a posição virar pó. Proteger primeiro, capturar a alta depois.',
-    'Ver funcionando é o que convence de verdade. Então olha a Americanas: despencou, e quem estava protegido preservou o capital enquanto o resto virou pó. É esse chão que a estrutura te dá.',
-    'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura impediu a posição de virar pó. Não é sobre adivinhar a quebra, é sobre estar protegido quando ela vem.'
+    'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com a estrutura montada preservou o capital conforme os parâmetros da operação. A gente monta essa rede antes, nunca depois.',
+    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada preservou a posição, enquanto a ação despencou de R$ 13 para menos de R$ 1. Proteger primeiro, capturar a alta depois.',
+    'Ver funcionando é o que convence de verdade. Então olha a Americanas: a ação despencou, e quem tinha a proteção montada preservou o capital dentro dos parâmetros desenhados. É esse chão que a estrutura pode te dar.',
+    'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura preservou o capital de quem a tinha montado. Não é sobre adivinhar a queda, é sobre estar protegido quando ela vem.'
   ],
   nextLabel:'Ver meu diagnóstico'}
 ];
@@ -335,7 +343,7 @@ window.QZ_pick=i=>{
   const nx=$('nxt'); if(nx)nx.disabled=false;
   ph();
 };
-window.QZ_advance=()=>{ if(cur<Q.length-1){cur++;render();} else showResult(); };
+window.QZ_advance=()=>{ track('step',{de:Q[cur].id}); if(cur<Q.length-1){cur++;render();} else showResult(); };
 window.QZ_back=()=>{ if(cur>0){cur--;render();} };
 
 function t7bonus(){return [5,3,1,0][D.idx.T7??3];}
@@ -373,9 +381,9 @@ const TKL=['Até R$ 50 mil','R$ 50–150 mil','R$ 150–500 mil','Acima de R$ 50
 const TML=['Imediato','30–60 dias','Estudando','Pesquisando'];
 function famLabel(){const f=famVal();return f>=3?'Avançado':f>=1?'Informado':'Iniciado';}
 function caseFor(){
-  if(D.dorKey==='protecao')return{p:'quando Lojas Americanas desabou, quem estava com a estrutura certa não viu a posição virar pó — a proteção segurou o capital. É esse chão que a proteção te dá.'};
+  if(D.dorKey==='protecao')return{p:'quando Lojas Americanas desabou, quem estava com a estrutura montada preservou o capital, conforme os parâmetros da operação. É esse chão que a proteção pode te dar.'};
   if(D.dorKey==='timing')return{p:'em Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois — sem precisar acertar o timing no olho.'};
-  return{p:'em Banco do Brasil, a estrutura entregou 100% do capital protegido e ainda 40% de captura na alta — com o time montando, você não precisa entender a mecânica.'};
+  return{p:'em Banco do Brasil, a estrutura protegia o capital na queda e capturava até 40% da alta, nos parâmetros desenhados — com o time montando, você não precisa entender a mecânica.'};
 }
 
 let R=null;
@@ -383,7 +391,8 @@ function showResult(){
   R=classify();const arch=archetype();
   steps(true);$('prog').style.width='100%';$('pmc').textContent='Diagnóstico pronto';$('pmn').textContent='';
   $('qa').style.display='none';$('ra').style.display='block';
-  if(D.capBase<3){renderUnqualified(arch);return;}  // < R$100 mil: não qualificado
+  if(D.capBase<3){track('desqualificado',{dor:D.dorKey,patrimonio:CAPL[D.idx.T1??0]});renderUnqualified(arch);return;}  // < R$100 mil
+  track('qualificado',{dor:D.dorKey,arquetipo:arch.name,score:R.score,tier:R.tier,patrimonio:CAPL[D.idx.T1??0]});
   renderQualified(arch);
 }
 function renderUnqualified(arch){
@@ -400,7 +409,7 @@ function renderUnqualified(arch){
       <div class="bd-row"><i class="ti ti-trending-up"></i><span>O melhor caminho por enquanto é continuar construindo patrimônio com consistência.</span></div>
       <div class="bd-row"><i class="ti ti-door-enter"></i><span>Quando cruzar os R$ 100 mil, essas estruturas passam a fazer muito sentido — e a porta vai estar aberta.</span></div>
     </div>
-    <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Assistir o vídeo do André, sem pressa</button></div>
+    <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Conhecer as operações estruturadas</button></div>
     <div class="antihype">Aqui ninguém promete retorno nem risco zero de verdade. A gente mostra como controlar o risco, com método.</div>
     <div class="botrow"><button class="discreet" onclick="QZ_reset()"><i class="ti ti-refresh" style="font-size:13px;vertical-align:-2px"></i> Refazer</button></div>
   </div>`;
@@ -464,16 +473,18 @@ function renderQualified(arch){
       <div class="mt"><div class="ml"><i class="ti ti-book" style="font-size:13px"></i> Jornada de aprendizado</div><div class="mv">${famLabel()}</div><div class="mbar"><div class="mbf" data-w="${famVal()>=3?100:famVal()>=1?60:30}" style="background:var(--gd)"></div></div></div>
     </div>
     <div class="lockedz">
-      <div class="lockedc ${teaser?'blurred':''}" id="lockedc">${lockedInner}</div>
+      <div class="lockedc ${teaser?'blurred':''}" id="lockedc" ${teaser?'inert aria-hidden="true"':''}>${lockedInner}</div>
       ${teaser?`<div class="unlock" id="unlock">
         <div class="ut">Seu diagnóstico está pronto.</div>
-        <div class="ud">Deixa seu WhatsApp pra liberar a recomendação completa e receber sua análise. Se fizer sentido pro seu momento, uma conversa sem compromisso com o time.</div>
-        <input type="text" id="u-name" placeholder="Como prefere ser chamado? (opcional)">
-        <input type="tel" id="u-phone" placeholder="DDD + número (ex.: 51 99999-9999)" oninput="QZ_phoneHint()">
-        <div class="phint" id="u-hint"></div>
-        <div class="uerr" id="u-err">Informe DDD + número (ex.: 51 99999-9999)</div>
+        <div class="ud">Deixa seu WhatsApp pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
+        <label for="u-name" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu nome</label>
+        <input type="text" id="u-name" placeholder="Como prefere ser chamado? (opcional)" autocomplete="name">
+        <label for="u-phone" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu WhatsApp com DDD</label>
+        <input type="tel" id="u-phone" placeholder="DDD + número (ex.: 51 99999-9999)" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-hint u-err" oninput="QZ_phoneHint()">
+        <div class="phint" id="u-hint" aria-live="polite"></div>
+        <div class="uerr" id="u-err" role="alert">Informe DDD + número (ex.: 51 99999-9999)</div>
         <label class="consent"><input type="checkbox" id="u-consent"><span>Autorizo a Focus Invest a entrar em contato comigo e concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e o tratamento dos meus dados conforme a LGPD.</span></label>
-        <div class="uerr" id="u-cerr">É preciso autorizar o contato para liberar sua análise</div>
+        <div class="uerr" id="u-cerr" role="alert">É preciso autorizar o contato para liberar sua análise</div>
         <button class="btn-gold glow" onclick="QZ_unlock()">Liberar minha recomendação <i class="ti ti-lock-open" style="font-size:15px"></i></button>
         <div class="consent" style="justify-content:center;cursor:default"><i class="ti ti-shield-check" style="font-size:13px;color:var(--gd)"></i> Sem robô, sem spam. É o time da Focus, não uma esteira de vendas.</div>
       </div>`:''}
@@ -496,9 +507,10 @@ window.QZ_unlock=()=>{
   if(!phoneValid(p)){$('u-err').style.display='block';ok=false;}
   if(!$('u-consent').checked){$('u-cerr').style.display='block';ok=false;}
   if(!ok)return;
-  let n=$('u-name').value.trim().replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
+  let n=$('u-name').value.trim().replace(/<[^>]*>/g,'').replace(/[<>&"'\/\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
   if(n&&n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
   lead={name:n||'Investidor',phone:normPhone(p),phoneRaw:p,consent:true};
+  const lc0=$('lockedc');if(lc0){lc0.removeAttribute('inert');lc0.removeAttribute('aria-hidden');}
   captureLead({nome:lead.name,whatsapp:lead.phone,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
   $('lockedc').classList.remove('blurred');
@@ -540,8 +552,8 @@ window.QZ_save=()=>{
 };
 
 window.addEventListener('load',ph);
+track('start',{origem:'quiz_estruturadas'});
 if(window.ResizeObserver)new ResizeObserver(ph).observe(document.body);
-setInterval(ph,700);
 render();
 })();
 </script>

@@ -124,7 +124,10 @@ body{background:#07161e;font-family:'Poppins',sans-serif;color:var(--tx);padding
 const $=id=>document.getElementById(id);
 const P=new URLSearchParams(location.search);
 const WA_TEAM='555195107857';
-const nome=(P.get('n')||'Investidor').trim();const primeiro=nome.split(' ')[0];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const nome=esc((P.get('n')||'Investidor').trim().replace(/[<>]/g,'').slice(0,40))||'Investidor';
+const primeiro=nome.split(' ')[0];
+const REF='FOCUS-'+(Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36)).toUpperCase().slice(-6);
 const w=P.get('w')||'';const tier=P.get('tier')||'qualificado';const dor=P.get('dor')||'protecao';
 const sc=+(P.get('sc')||0),ci=+(P.get('ci')||0),ca=+(P.get('ca')||0),ei=+(P.get('ei')||0),ai=+(P.get('ai')||0),ti=+(P.get('ti')||3),fam=+(P.get('fam')||0);
 const CAPL=['Menos de R$ 50 mil','R$ 50–100 mil','R$ 100–500 mil','Acima de R$ 500 mil'];
@@ -195,16 +198,16 @@ const STRUCTS={
   ]
 };
 const CASO={
-  protecao:{t:'Lojas Americanas',p:'Quando a Americanas desabou e as ações despencaram de R$ 13 para menos de R$ 1, uma cliente da Focus tinha uma estrutura montada que <b>eliminava 100% do risco de queda</b>. A posição, que teria virado pó, foi integralmente preservada. É esse chão que a proteção te dá.'},
+  protecao:{t:'Lojas Americanas',p:'Quando a Americanas desabou e as ações despencaram de R$ 13 para menos de R$ 1, uma cliente da Focus tinha uma estrutura de proteção montada. A posição, que teria despencado junto, <b>foi preservada conforme os parâmetros da operação</b>. É esse chão que a proteção pode te dar.'},
   timing:{t:'Vale',p:'Em Vale, quando a ação caiu de R$ 89 para R$ 63, a estrutura permitiu <b>liquidar a proteção antecipadamente</b>, embolsar o lucro e usar o recurso para recomprar mais ações a preço depreciado — aumentando a posição sem precisar acertar o fundo.'},
-  parado:{t:'Banco do Brasil',p:'Em Banco do Brasil, um cliente com posição relevante montou uma estrutura que <b>protegia 100% da queda</b> e ainda permitia capturar até <b>40% da alta</b>, sem se desfazer da posição e mantendo o direito aos dividendos.'},
-  orientacao:{t:'Banco do Brasil',p:'Em Banco do Brasil, a estrutura protegia 100% do capital na queda e capturava até 40% da alta — com o time montando e acompanhando, o cliente não precisou entender a mecânica dos derivativos.'}
+  parado:{t:'Banco do Brasil',p:'Em Banco do Brasil, um cliente com posição relevante montou uma estrutura que <b>protegia o capital na queda</b> e ainda permitia capturar até <b>40% da alta</b>, sem se desfazer da posição e mantendo o direito aos dividendos — tudo definido nos parâmetros da montagem.'},
+  orientacao:{t:'Banco do Brasil',p:'Em Banco do Brasil, a estrutura protegia o capital na queda e capturava até 40% da alta, conforme os parâmetros da montagem — com o time montando e acompanhando, o cliente não precisou entender a mecânica dos derivativos.'}
 };
 
 const A=arch();
 const now=new Date();
 $('h1').innerHTML=`Olá, ${primeiro}. Aqui está a sua análise${sc?` — <span style="color:var(--gd)">${sc}% de aderência</span>`:''}.`;
-$('meta').innerHTML=`<span><b>Perfil:</b> ${A.n}</span><span><b>Emitido em:</b> ${now.getDate()} de ${MESES[now.getMonth()]} de ${now.getFullYear()}</span><span><b>Referência:</b> FOCUS-${(sc*7%9000+1000)|0}</span>`;
+$('meta').innerHTML=`<span><b>Perfil:</b> ${A.n}</span><span><b>Emitido em:</b> ${now.getDate()} de ${MESES[now.getMonth()]} de ${now.getFullYear()}</span><span><b>Referência:</b> ${REF}</span>`;
 
 const structs=STRUCTS[dor]||STRUCTS.orientacao;
 const caso=CASO[dor]||CASO.orientacao;
@@ -253,6 +256,7 @@ $('content').innerHTML=`
     <h2>Três caminhos possíveis</h2>
     <p style="margin-bottom:16px">Selecionadas a partir da sua dor e do seu momento. Na conversa, o time desenha a que melhor se encaixa — no tamanho de <b>${alloc.toLowerCase()}</b>.</p>
     ${structs.map(s=>`<div class="struct"><h3><i class="ti ${s.i}"></i> ${s.t}<span class="stag">${s.tag}</span></h3><p>${s.d}</p><div class="rec"><i class="ti ti-arrow-badge-right" style="font-size:15px"></i><span>${s.r}</span></div></div>`).join('')}
+    <p style="font-size:11px;color:var(--tx2);opacity:.85;line-height:1.55;margin-top:10px">Material educativo — não constitui recomendação de investimento. Operações com derivativos envolvem riscos, incluindo a possibilidade de perdas superiores aos valores investidos. A proteção refere-se aos parâmetros definidos na montagem e ao vencimento da estrutura, sujeita ao risco de crédito do emissor. A adequação ao seu perfil (suitability) é feita formalmente pelo time antes de qualquer operação.</p>
   </div>
 
   <div class="sec">
@@ -260,9 +264,9 @@ $('content').innerHTML=`
     <h2>Os três cenários, desenhados antes</h2>
     <p style="margin-bottom:14px">A grande diferença de uma operação estruturada: você conhece todos os cenários <b>antes</b> de entrar. Para uma estrutura de capital protegido:</p>
     <div class="scen">
-      <div class="scenrow down"><div class="si"><i class="ti ti-trending-down"></i></div><div><div class="st">Se o mercado cair</div><div class="sd">Seu capital investido é preservado — no vencimento você recebe de volta pelo menos o que aplicou. A queda não te atinge.</div></div></div>
+      <div class="scenrow down"><div class="si"><i class="ti ti-trending-down"></i></div><div><div class="st">Se o mercado cair</div><div class="sd">A estrutura é desenhada para que, no vencimento, você receba pelo menos o valor aplicado — conforme os parâmetros definidos na montagem e sujeito ao risco de crédito do emissor.</div></div></div>
       <div class="scenrow up"><div class="si"><i class="ti ti-trending-up"></i></div><div><div class="st">Se o mercado subir</div><div class="sd">Você participa da alta até o teto definido no início da operação — capturando o ganho sem ter corrido o risco da queda.</div></div></div>
-      <div class="scenrow flat"><div class="si"><i class="ti ti-arrow-right"></i></div><div><div class="st">Se ficar de lado</div><div class="sd">O capital permanece preservado, com custo de oportunidade baixo — você não perde o principal esperando o movimento.</div></div></div>
+      <div class="scenrow flat"><div class="si"><i class="ti ti-arrow-right"></i></div><div><div class="st">Se ficar de lado</div><div class="sd">A estrutura busca preservar o principal com custo de oportunidade baixo — os cenários são definidos antes de entrar na operação.</div></div></div>
     </div>
     <p style="margin-top:14px;font-size:12px;opacity:.8">Os parâmetros exatos (teto de alta, prazo, ativo de referência) são definidos na montagem, conforme o cenário de mercado e o seu objetivo.</p>
   </div>
