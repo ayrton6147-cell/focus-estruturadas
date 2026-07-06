@@ -139,6 +139,10 @@
 .report-cta h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
 .report-cta p{font-size:12px;color:var(--tx2);line-height:1.5;margin-bottom:11px}
 .report-cta .rrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.andre-note{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--hl);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:12.5px;color:var(--tx);line-height:1.5;font-style:italic}
+.andre-note .an-av{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--gd);color:var(--gd-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-style:normal}
+.wa-sec{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--gd-l);font-family:inherit;font-size:13px;cursor:pointer;margin-top:10px;padding:8px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.wa-sec:hover{color:#fff}
 .scarce{font-size:12px;color:var(--tx2);text-align:center;line-height:1.55;margin:0 0 14px;display:flex;align-items:center;justify-content:center;gap:6px}
 .scarce i{color:var(--gd)}
 .ctawrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
@@ -204,8 +208,9 @@ const WA_TEAM='555195107857';
 /* Normalização de telefone para E.164 (+55 + DDD + número) */
 function phoneNat(raw){let d=(raw||'').replace(/\D/g,'').replace(/^0+/,'');if(d.startsWith('55')&&d.length>=12)d=d.slice(2);return d;}
 function normPhone(raw){const nat=phoneNat(raw);return nat?'+55'+nat:'';}
-function phoneValid(raw){const n=phoneNat(raw).length;return n===10||n===11;}
-function ph(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);try{parent.postMessage({focusFunil:'height',height:h},'*');}catch(e){}}
+function phoneValid(raw){const d=phoneNat(raw);if(d.length===11)return d[2]==='9';if(d.length===10)return true;return false;}
+var PARENT_ORIGIN=((document.querySelector('meta[name="focus-parent-origin"]')||{}).content)||'*';
+function ph(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);try{parent.postMessage({focusFunil:'height',height:h},PARENT_ORIGIN);}catch(e){}}
 
 /* =============================================================
    PONTO DE INTEGRAÇÃO — CRM / RD STATION
@@ -284,7 +289,7 @@ const Q=[
   bastidor:[
     'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com a estrutura montada preservou o capital conforme os parâmetros da operação. A gente monta essa rede antes, nunca depois.',
     'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada preservou a posição, enquanto a ação despencou de R$ 13 para menos de R$ 1. Proteger primeiro, capturar a alta depois.',
-    'Ver funcionando é o que convence de verdade. Então olha a Americanas: a ação despencou, e quem tinha a proteção montada preservou o capital dentro dos parâmetros desenhados. É esse chão que a estrutura pode te dar.',
+    'Ver funcionando é o que convence de verdade. Dois casos reais: na Americanas, quem tinha a proteção montada preservou o capital enquanto a ação despencava; na Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois. Mesma lógica, situações diferentes.',
     'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura preservou o capital de quem a tinha montado. Não é sobre adivinhar a queda, é sobre estar protegido quando ela vem.'
   ],
   nextLabel:'Ver meu diagnóstico'}
@@ -440,14 +445,19 @@ function renderQualified(arch){
   else if(D.dorKey==='timing')anchor='Seu ponto é o timing — e é exatamente isso que a estrutura resolve, sem você precisar adivinhar o mercado.';
   else anchor='Você tem com o que trabalhar e a dor certa. Falta só montar a estrutura no seu tamanho.';
 
+  const andreNote={
+    protecao:'Pelo que você respondeu, seu caso é o que eu mais gosto de resolver: proteger o que já construiu sem sair da bolsa. Dá uma olhada na sua análise. — André',
+    timing:'Timing é justamente o que essas estruturas tiram das suas costas. Preparei sua análise pensando nisso. — André',
+    parado:'Capital parado é dinheiro trabalhando pela metade. Sua análise mostra como colocar ele pra render com o risco sob controle. — André',
+    orientacao:'Você pediu orientação de verdade, não venda de produto — é exatamente assim que a gente trabalha. Sua análise está aí. — André'
+  }[D.dorKey]||'Preparei sua análise a partir das suas respostas. Dá uma olhada com calma. — André';
   const lockedInner=`
     <div class="report-cta">
       <h4><i class="ti ti-file-analytics" style="font-size:16px;color:var(--gd);vertical-align:-2px"></i> Sua análise completa está liberada</h4>
-      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos. Veja agora — e você também recebe no seu WhatsApp.</p>
-      <div class="rrow">
-        <button class="btn-gold glow" onclick="QZ_report()">Ver minha análise completa <i class="ti ti-arrow-right"></i></button>
-        <button class="btn-ghost" onclick="QZ_wa()"><i class="ti ti-brand-whatsapp" style="font-size:16px"></i> Receber no WhatsApp</button>
-      </div>
+      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos. Você recebe no seu WhatsApp e e-mail.</p>
+      <div class="andre-note"><span class="an-av">AM</span><span>${andreNote}</span></div>
+      <button class="btn-gold glow" style="width:100%" onclick="QZ_report()">Ver minha análise completa <i class="ti ti-arrow-right"></i></button>
+      <button class="wa-sec" onclick="QZ_wa()"><i class="ti ti-brand-whatsapp" style="font-size:15px"></i> Prefiro falar com o time no WhatsApp</button>
     </div>
     <div class="casebox">
       <div class="ct"><i class="ti ti-bookmark"></i> Um caso parecido com o seu</div>
@@ -488,13 +498,16 @@ function renderQualified(arch){
       <div class="lockedc ${teaser?'blurred':''}" id="lockedc" ${teaser?'inert aria-hidden="true"':''}>${lockedInner}</div>
       ${teaser?`<div class="unlock" id="unlock">
         <div class="ut">Seu diagnóstico está pronto.</div>
-        <div class="ud">Deixa seu WhatsApp pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
+        <div class="ud">Deixa seu WhatsApp e e-mail pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
         <label for="u-name" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu nome</label>
         <input type="text" id="u-name" placeholder="Como prefere ser chamado? (opcional)" autocomplete="name">
         <label for="u-phone" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu WhatsApp com DDD</label>
-        <input type="tel" id="u-phone" placeholder="DDD + número (ex.: 51 99999-9999)" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-hint u-err" oninput="QZ_phoneHint()">
+        <input type="tel" id="u-phone" placeholder="WhatsApp — DDD + número (ex.: 51 99999-9999)" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-hint u-err" oninput="QZ_phoneHint()">
         <div class="phint" id="u-hint" aria-live="polite"></div>
         <div class="uerr" id="u-err" role="alert">Informe DDD + número (ex.: 51 99999-9999)</div>
+        <label for="u-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
+        <input type="email" id="u-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="u-eerr">
+        <div class="uerr" id="u-eerr" role="alert">Informe um e-mail válido</div>
         <label class="consent"><input type="checkbox" id="u-consent"><span>Autorizo a <b>Focus Invest AAI</b> (controladora dos meus dados) a me contatar para fins de assessoria de investimentos, incluindo o compartilhamento com a XP quando necessário. Concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e posso revogar este consentimento a qualquer momento pelos canais de contato (LGPD, Lei nº 13.709/2018).</span></label>
         <div class="uerr" id="u-cerr" role="alert">É preciso autorizar o contato para liberar sua análise</div>
         <button class="btn-gold glow" onclick="QZ_unlock()">Liberar minha recomendação <i class="ti ti-lock-open" style="font-size:15px"></i></button>
@@ -512,18 +525,21 @@ function animateMeters(){
   let s=null;function cu(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/900);$('fitv').textContent=Math.round(p*fitTarget);if(p<1)requestAnimationFrame(cu);else ph();}requestAnimationFrame(cu);
   document.querySelectorAll('.mt').forEach((m,k)=>{setTimeout(()=>{m.classList.add('in');const f=m.querySelector('.mbf');f.style.width=f.dataset.w+'%';if(k===3)setTimeout(ph,400);},120+k*150);});
 }
+function emailValid(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
 window.QZ_unlock=()=>{
   const p=$('u-phone').value.trim();
-  $('u-err').style.display='none';$('u-cerr').style.display='none';
-  let ok=true;
-  if(!phoneValid(p)){$('u-err').style.display='block';ok=false;}
-  if(!$('u-consent').checked){$('u-cerr').style.display='block';ok=false;}
-  if(!ok)return;
+  const em=$('u-email').value.trim();
+  $('u-err').style.display='none';$('u-cerr').style.display='none';$('u-eerr').style.display='none';
+  let ok=true,firstBad=null;
+  if(!phoneValid(p)){$('u-err').style.display='block';$('u-phone').setAttribute('aria-invalid','true');ok=false;firstBad=firstBad||'u-phone';}else{$('u-phone').removeAttribute('aria-invalid');}
+  if(!emailValid(em)){$('u-eerr').style.display='block';$('u-email').setAttribute('aria-invalid','true');ok=false;firstBad=firstBad||'u-email';}else{$('u-email').removeAttribute('aria-invalid');}
+  if(!$('u-consent').checked){$('u-cerr').style.display='block';ok=false;firstBad=firstBad||'u-consent';}
+  if(!ok){if(firstBad)try{$(firstBad).focus();}catch(e){}return;}
   let n=$('u-name').value.trim().replace(/<[^>]*>/g,'').replace(/[<>&"'\/\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
   if(n&&n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-  lead={name:n||'Investidor',phone:normPhone(p),phoneRaw:p,consent:true};
+  lead={name:n||'Investidor',phone:normPhone(p),phoneRaw:p,email:em,consent:true};
   const lc0=$('lockedc');if(lc0){lc0.removeAttribute('inert');lc0.removeAttribute('aria-hidden');}
-  captureLead({nome:lead.name,whatsapp:lead.phone,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
+  captureLead({nome:lead.name,whatsapp:lead.phone,email:lead.email,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
   $('lockedc').classList.remove('blurred');
   const nm=lead.name.split(' ')[0];

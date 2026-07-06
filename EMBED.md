@@ -44,6 +44,13 @@ Widget **HTML**, com auto-resize (o quiz reporta a altura ao container):
 ```
 > Ajuste a verificação de origem (`e.origin`) para o domínio final, por segurança.
 
+**Segurança do postMessage (produção):** por padrão o quiz envia a altura para `*`.
+Para restringir ao domínio da Focus, adicione no `<head>` do `index.html` antes de publicar:
+```html
+<meta name="focus-parent-origin" content="https://focusinvestimentos.com">
+```
+Assim a mensagem de altura só é entregue à página pai nesse domínio.
+
 ## 3. Integrar com o RD Station (CRM)
 
 Quando o lead é capturado (após o consentimento LGPD), o quiz chama uma única
@@ -55,7 +62,7 @@ O `payload` já vem pronto:
 
 ```json
 {
-  "nome": "...", "whatsapp": "...", "consentimento_lgpd": true,
+  "nome": "...", "whatsapp": "+5551999999999", "email": "...", "consentimento_lgpd": true,
   "perfil": "prioritario|qualificado|aquecendo|construcao",
   "arquetipo": "O Construtor Protegido",
   "dor": "protecao", "score": 92,
