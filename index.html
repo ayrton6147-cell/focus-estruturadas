@@ -24,9 +24,6 @@
 @keyframes stamp{0%{transform:scale(1.06);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes haloPulse{0%,100%{box-shadow:0 0 0 0 rgba(191,161,116,0)}50%{box-shadow:0 0 16px 1px rgba(191,161,116,.32)}}
 
-.topbar{display:flex;align-items:center;justify-content:center;padding:18px 0 14px;border-bottom:1px solid var(--hl)}
-.topbar img{height:34px;width:auto;opacity:.96}
-
 .head{text-align:center;padding:1.4rem 1.5rem .3rem;position:relative}
 .head .eye{font-size:10.5px;letter-spacing:1.8px;color:var(--gd);font-weight:600;margin-bottom:12px}
 .head h1{font-size:18px;font-weight:500;color:#fff;line-height:1.55;margin:0 auto;max-width:540px}
@@ -48,8 +45,6 @@
 .pf{height:100%;background:linear-gradient(90deg,var(--gd-d),var(--gd));border-radius:2px;transition:width .6s var(--ease)}
 
 .body{padding:1rem 1.5rem 1.4rem}
-.backbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--tx2);background:none;border:none;cursor:pointer;font-family:inherit;padding:2px 0;margin-bottom:10px;transition:color .15s}
-.backbtn:hover{color:var(--gd-l)}
 .card{background:var(--nv2);border:1px solid var(--hl);border-radius:14px;padding:1.35rem;position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gd-d),var(--gd),var(--gd-l))}
 .qtag{display:inline-block;font-size:11px;padding:3px 11px;border-radius:99px;margin-bottom:11px;letter-spacing:.3px;font-weight:500}
@@ -68,8 +63,6 @@
 .ex{margin-top:11px;padding:12px 14px;background:var(--nv3);border-left:3px solid var(--gd);border-radius:8px;font-size:13px;color:var(--tx2);line-height:1.65;display:none}
 .ex .who{color:var(--gd-l);font-weight:600;font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:5px}
 .calib{font-size:11.5px;color:var(--tx2);opacity:.85;margin-top:10px;font-style:italic}
-.nr{display:flex;justify-content:flex-end;margin-top:1rem}
-.nr button{display:none}
 
 .itoast{position:absolute;top:10px;left:50%;transform:translateX(-50%) translateY(-12px);max-width:90%;background:linear-gradient(180deg,rgba(191,161,116,.18),rgba(191,161,116,.08));border:1px solid rgba(191,161,116,.42);color:var(--gd-l);font-size:12.5px;line-height:1.45;padding:9px 15px;border-radius:10px;opacity:0;transition:all .35s var(--ease);pointer-events:none;z-index:6;display:flex;align-items:center;gap:7px;text-align:left}
 .itoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -138,7 +131,6 @@
 .report-cta{background:linear-gradient(180deg,rgba(191,161,116,.1),rgba(191,161,116,.04));border:1px solid rgba(191,161,116,.3);border-radius:12px;padding:15px 16px;margin-bottom:14px;text-align:center}
 .report-cta h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
 .report-cta p{font-size:12px;color:var(--tx2);line-height:1.5;margin-bottom:11px}
-.report-cta .rrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .andre-note{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--hl);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:12.5px;color:var(--tx);line-height:1.5;font-style:italic}
 .andre-note .an-av{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--gd);color:var(--gd-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-style:normal}
 .wa-sec{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--gd-l);font-family:inherit;font-size:13px;cursor:pointer;margin-top:10px;padding:8px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
@@ -165,8 +157,6 @@
 .foot .flinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .foot .flinks a{font-size:12px;color:var(--gd-l);text-decoration:none}
 .foot .flinks a:hover{text-decoration:underline}
-.foot .lgpd{font-size:11px;color:var(--tx2);line-height:1.5;max-width:520px;margin:0 auto 12px}
-.foot .lgpd a{color:var(--gd-l)}
 .foot .legal{font-size:11px;color:var(--tx2);opacity:.85;line-height:1.55;text-align:left}
 .QZ button:focus-visible,.QZ input:focus-visible,.QZ a:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 @media (max-width:480px){.sp-t{display:none}.head h1{font-size:16.5px}.foot .legal{text-align:left}}
@@ -427,12 +417,12 @@ function renderUnqualified(arch){
     <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Conhecer as operações estruturadas</button></div>
     <div class="antihype">Aqui ninguém promete retorno nem risco zero de verdade. A gente mostra como controlar o risco, com método.</div>
     <div class="cdisc">Material publicitário e educativo — não constitui recomendação nem análise de valores mobiliários. Investimentos em renda variável e derivativos envolvem riscos; resultados passados não garantem resultados futuros.</div>
-    <div class="botrow"><button class="discreet" onclick="QZ_reset()"><i class="ti ti-refresh" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Refazer</button></div>
+    <div class="botrow"><button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_reset()"><i class="ti ti-refresh" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Refazer</button></div>
   </div>`;
   ph();
 }
 function renderQualified(arch){
-  const teaser=true;
+  const teaser=!(lead&&lead.consent); // já capturado? renderiza direto desbloqueado
   const capV=R.CAP>=66?'Alta':R.CAP>=33?'Média':'Inicial';
   const intV=R.INT>=75?'Imediata':R.INT>=40?'30–60 dias':'Explorando';
   const necV=R.DOR>=75?'Alta':R.DOR>=50?'Média':'Baixa';
@@ -498,9 +488,10 @@ function renderQualified(arch){
       <div class="lockedc ${teaser?'blurred':''}" id="lockedc" ${teaser?'inert aria-hidden="true"':''}>${lockedInner}</div>
       ${teaser?`<div class="unlock" id="unlock">
         <div class="ut">Seu diagnóstico está pronto.</div>
-        <div class="ud">Deixa seu WhatsApp e e-mail pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
+        <div class="ud">Deixa seu nome, WhatsApp e e-mail pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
         <label for="u-name" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu nome</label>
-        <input type="text" id="u-name" placeholder="Como prefere ser chamado? (opcional)" autocomplete="name">
+        <input type="text" id="u-name" placeholder="Seu nome" autocomplete="name" aria-describedby="u-nerr">
+        <div class="uerr" id="u-nerr" role="alert">Informe seu nome</div>
         <label for="u-phone" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu WhatsApp com DDD</label>
         <input type="tel" id="u-phone" placeholder="WhatsApp — DDD + número (ex.: 51 99999-9999)" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-hint u-err" oninput="QZ_phoneHint()">
         <div class="phint" id="u-hint" aria-live="polite"></div>
@@ -514,8 +505,14 @@ function renderQualified(arch){
         <div class="consent" style="justify-content:center;cursor:default"><i class="ti ti-shield-check" style="font-size:13px;color:var(--gd)"></i> Sem robô, sem spam. É o time da Focus, não uma esteira de vendas.</div>
       </div>`:''}
     </div>
-    ${!teaser?`<div class="botrow"><button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button></div>`:''}
+    ${!teaser?`<div class="botrow"><button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button></div>`:''}
   </div>`;
+  if(!teaser){
+    const nm=lead.name.split(' ')[0];
+    $('reshead').innerHTML = R.tier==='prioritario'
+      ? `${nm}, seu perfil é <em>exatamente</em> para quem essas estruturas foram desenhadas.`
+      : `${nm}, faz <em>total sentido</em> essas estruturas entrarem no seu radar.`;
+  }
   animateMeters();ph();
 }
 function animateMeters(){
@@ -529,15 +526,16 @@ function emailValid(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
 window.QZ_unlock=()=>{
   const p=$('u-phone').value.trim();
   const em=$('u-email').value.trim();
-  $('u-err').style.display='none';$('u-cerr').style.display='none';$('u-eerr').style.display='none';
+  let n=$('u-name').value.trim().replace(/<[^>]*>/g,'').replace(/[<>&"'\/\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
+  if(n&&(n===n.toUpperCase()||n===n.toLowerCase()))n=n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  $('u-nerr').style.display='none';$('u-err').style.display='none';$('u-cerr').style.display='none';$('u-eerr').style.display='none';
   let ok=true,firstBad=null;
+  if(n.length<2){$('u-nerr').style.display='block';$('u-name').setAttribute('aria-invalid','true');ok=false;firstBad=firstBad||'u-name';}else{$('u-name').removeAttribute('aria-invalid');}
   if(!phoneValid(p)){$('u-err').style.display='block';$('u-phone').setAttribute('aria-invalid','true');ok=false;firstBad=firstBad||'u-phone';}else{$('u-phone').removeAttribute('aria-invalid');}
   if(!emailValid(em)){$('u-eerr').style.display='block';$('u-email').setAttribute('aria-invalid','true');ok=false;firstBad=firstBad||'u-email';}else{$('u-email').removeAttribute('aria-invalid');}
   if(!$('u-consent').checked){$('u-cerr').style.display='block';ok=false;firstBad=firstBad||'u-consent';}
   if(!ok){if(firstBad)try{$(firstBad).focus();}catch(e){}return;}
-  let n=$('u-name').value.trim().replace(/<[^>]*>/g,'').replace(/[<>&"'\/\u{1F000}-\u{1FFFF}☀-➿]/gu,'').slice(0,40);
-  if(n&&n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-  lead={name:n||'Investidor',phone:normPhone(p),phoneRaw:p,email:em,consent:true};
+  lead={name:n,phone:normPhone(p),phoneRaw:p,email:em,consent:true};
   const lc0=$('lockedc');if(lc0){lc0.removeAttribute('inert');lc0.removeAttribute('aria-hidden');}
   captureLead({nome:lead.name,whatsapp:lead.phone,email:lead.email,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
@@ -551,7 +549,7 @@ window.QZ_unlock=()=>{
   if(!res.querySelector('.botrow')){const bd=document.createElement('div');bd.className='botrow';bd.innerHTML=`<button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button>`;res.appendChild(bd);}
   setTimeout(ph,450);
 };
-function reportParams(){return new URLSearchParams({n:lead.name||'Investidor',w:lead.phone||'',tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
+function reportParams(){return new URLSearchParams({n:lead.name||'Investidor',tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
 window.QZ_report=()=>{window.open('relatorio.html?'+reportParams(),'_blank');};
 window.QZ_wa=()=>{const nm=(lead.name||'Investidor').split(' ')[0];const arch=archetype().name;const msg=encodeURIComponent(`Olá! Fiz o diagnóstico de operações estruturadas. Meu perfil: ${arch}. Sou o(a) ${nm} e quero receber minha análise completa.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
 window.QZ_go=perfil=>{
