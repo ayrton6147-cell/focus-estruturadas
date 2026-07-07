@@ -151,6 +151,16 @@
 .btn-back:hover{border-color:var(--gd);color:var(--gd-l)}
 .navrow .btn-gold{margin-left:auto}
 .briefdiag{background:var(--nv);border:1px solid var(--hl);border-radius:12px;padding:15px 16px;margin:6px 0 16px;text-align:left}
+.nurture{background:linear-gradient(180deg,rgba(191,161,116,.1),rgba(191,161,116,.04));border:1px solid rgba(191,161,116,.3);border-radius:12px;padding:15px 16px;margin:0 0 16px;text-align:left}
+.nurture h4{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.nurture h4 i{color:var(--gd)}
+.nurture p{font-size:12.5px;color:var(--tx2);line-height:1.55;margin-bottom:10px}
+.nurture input[type=email]{width:100%;background:var(--nv3);border:1px solid var(--hl);border-radius:9px;padding:11px 13px;font-size:16px;color:var(--tx);font-family:inherit;outline:none;margin-bottom:8px}
+.nurture input[type=email]:focus{border-color:var(--gd)}
+.nurture .uerr{font-size:11.5px;color:#f28b8b;display:none;margin-bottom:6px}
+.nurture .btn-gold{width:100%;margin-top:8px}
+.nurture-ok{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--tx);line-height:1.55}
+.nurture-ok i{color:var(--ok);font-size:18px;flex-shrink:0}
 .bd-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--tx);line-height:1.55;padding:5px 0}
 .bd-row i{color:var(--gd);font-size:16px;flex-shrink:0;margin-top:1px}
 .bd-row b{color:#fff;font-weight:600}
@@ -215,7 +225,11 @@ function track(evt,data){
   try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:'focus_'+evt},data||{})); }catch(e){}
 }
 function captureLead(payload){
-  if(captureLead.done)return; captureLead.done=true;
+  // idempotente por origem: nutricao e lead qualificado sao capturas distintas,
+  // mas duplo clique na mesma captura nao dispara duas vezes
+  const k=payload.origem||'lead';
+  captureLead.sent=captureLead.sent||{};
+  if(captureLead.sent[k])return; captureLead.sent[k]=1;
   try{ window.dispatchEvent(new CustomEvent('focus:lead',{detail:payload})); }catch(e){}
   try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:'focus_lead'},payload)); }catch(e){}
   // Exemplo RD Station (descomentar e ajustar quando integrar):
@@ -414,6 +428,16 @@ function renderUnqualified(arch){
       <div class="bd-row"><i class="ti ti-trending-up"></i><span>O melhor caminho por enquanto é continuar construindo patrimônio com consistência.</span></div>
       <div class="bd-row"><i class="ti ti-door-enter"></i><span>Quando cruzar os R$ 100 mil, essas estruturas passam a fazer muito sentido — e a porta vai estar aberta.</span></div>
     </div>
+    ${D.idx.T1===1?`<div class="nurture" id="nurture">
+      <h4><i class="ti ti-bell-ringing" style="font-size:16px" aria-hidden="true"></i> Você está mais perto do que parece</h4>
+      <p>Na sua faixa, falta pouco. Deixa seu e-mail que a Focus te manda conteúdo pra acelerar o caminho até os R$ 100 mil — e te avisa quando as estruturas fizerem sentido pra você.</p>
+      <label for="nu-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
+      <input type="email" id="nu-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="nu-err">
+      <div class="uerr" id="nu-err" role="alert">Informe um e-mail válido</div>
+      <label class="consent"><input type="checkbox" id="nu-consent"><span>Autorizo a <b>Focus Invest AAI</b> a me enviar conteúdos e me contatar, conforme a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso revogar quando quiser.</span></label>
+      <div class="uerr" id="nu-cerr" role="alert">É preciso autorizar para receber os conteúdos</div>
+      <button class="btn-gold" onclick="QZ_nurture()">Quero ser avisado <i class="ti ti-bell" style="font-size:15px" aria-hidden="true"></i></button>
+    </div>`:''}
     <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Conhecer as operações estruturadas</button></div>
     <div class="antihype">Aqui ninguém promete retorno nem risco zero de verdade. A gente mostra como controlar o risco, com método.</div>
     <div class="cdisc">Material publicitário e educativo — não constitui recomendação nem análise de valores mobiliários. Investimentos em renda variável e derivativos envolvem riscos; resultados passados não garantem resultados futuros.</div>
@@ -557,6 +581,17 @@ window.QZ_go=perfil=>{
   location.href='agendamento.html?'+new URLSearchParams(params).toString();
 };
 window.QZ_video=()=>{window.open('https://focusinvestimentos.com/estruturadas/','_blank');};
+window.QZ_nurture=()=>{
+  const em=($('nu-email')?.value||'').trim();
+  $('nu-err').style.display='none';$('nu-cerr').style.display='none';
+  let ok=true,firstBad=null;
+  if(!emailValid(em)){$('nu-err').style.display='block';$('nu-email').setAttribute('aria-invalid','true');ok=false;firstBad='nu-email';}else{$('nu-email').removeAttribute('aria-invalid');}
+  if(!$('nu-consent').checked){$('nu-cerr').style.display='block';ok=false;firstBad=firstBad||'nu-consent';}
+  if(!ok){if(firstBad)try{$(firstBad).focus();}catch(e){}return;}
+  captureLead({nome:'',whatsapp:'',email:em,consentimento_lgpd:true,perfil:'nutricao',arquetipo:archetype().name,dor:D.dorKey,score:R?R.score:0,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas_nutricao'});
+  $('nurture').innerHTML=`<div class="nurture-ok"><i class="ti ti-circle-check" aria-hidden="true"></i><span><b>Combinado.</b> Quando as estruturas fizerem sentido pro seu momento, você vai ser o primeiro a saber. Enquanto isso, chega conteúdo bom por e-mail — sem spam.</span></div>`;
+  ph();
+};
 window.QZ_phoneHint=()=>{const el=$('u-hint');if(!el)return;const v=$('u-phone').value;if(phoneValid(v)){el.innerHTML='Vamos registrar como: <b>'+normPhone(v)+'</b>';el.style.display='block';$('u-err').style.display='none';}else{el.style.display='none';}};
 window.QZ_editar=()=>{$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';cur=Q.length-1;ans=false;render();ph();};
 window.QZ_reset=()=>{clearSaved();resetState();$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';render();ph();};

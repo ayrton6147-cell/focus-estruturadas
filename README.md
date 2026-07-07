@@ -14,7 +14,7 @@ hospedagem estática.
 | `index.html` | **O quiz** (entrada — o link é este) |
 | `relatorio.html` | Análise aprofundada entregue ao lead |
 | `assets/logo-focus.png` | Logo Focus (branco) |
-| `agendamento.html` | Fluxo de agendamento (preservado, fora do fluxo atual) |
+| `agendamento.html` | **Protótipo** de agendamento — fora do fluxo ativo. Horários/vagas são simulados; será plugado a uma agenda real (Calendly/RD Station) em etapa futura. Não linkar em produção até lá. |
 
 ## Fluxo
 
