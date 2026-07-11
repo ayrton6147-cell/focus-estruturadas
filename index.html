@@ -64,10 +64,6 @@
 .ex .who{color:var(--gd-l);font-weight:600;font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:5px}
 .calib{font-size:11.5px;color:var(--tx2);opacity:.85;margin-top:10px;font-style:italic}
 
-.itoast{position:absolute;top:10px;left:50%;transform:translateX(-50%) translateY(-12px);max-width:90%;background:linear-gradient(180deg,rgba(191,161,116,.18),rgba(191,161,116,.08));border:1px solid rgba(191,161,116,.42);color:var(--gd-l);font-size:12.5px;line-height:1.45;padding:9px 15px;border-radius:10px;opacity:0;transition:all .35s var(--ease);pointer-events:none;z-index:6;display:flex;align-items:center;gap:7px;text-align:left}
-.itoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.itoast i{flex-shrink:0;color:var(--gd)}
-
 .btn-gold{background:linear-gradient(180deg,var(--gd) 0%,var(--gd-d) 100%);color:#1a1206;border:none;padding:12px 22px;border-radius:10px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:filter .15s,transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn-gold:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
 .btn-gold:disabled{opacity:.45;cursor:not-allowed}
@@ -177,9 +173,8 @@
 <div class="QZ" id="qz">
   <div class="stage">
     <div class="head">
-      <div class="eye">DIAGNÓSTICO DE OPERAÇÕES ESTRUTURADAS</div>
-      <h1 id="h1">Operar na bolsa com risco zero parece bom demais pra ser verdade — e você está certo em desconfiar. Me dá 1 minuto e eu te mostro, com 3 operações reais, por que dá pra controlar o risco de verdade.</h1>
-      <div class="sig">André Momberger · Focus Invest</div>
+      <div class="eye">FOCUS INVEST</div>
+      <h1 id="h1">Diagnóstico de operações estruturadas</h1>
     </div>
     <div class="steps" id="steps"></div>
     <div class="pmeta"><span class="pmc" id="pmc">Vamos começar</span><span class="pmc" id="pmn"></span></div>
@@ -242,48 +237,43 @@ const DORKEYS=['protecao','timing','parado','orientacao'];
 const Q=[
  {id:'T0',tipo:'gancho',tag:'crenca',tagtxt:'Diagnóstico · 1 de 8',
   q:'Antes de tudo: o que mais te incomoda hoje na sua relação com a bolsa?',
-  sub:'Sem prova, sem pegadinha. Comece por onde dói.',
+  sub:null,
   opts:['Medo de uma queda forte levar meu capital','Nunca sei a hora certa de comprar ou vender','Capital parado rendendo pouco','Falta orientação de verdade, não venda de produto'],
   apply:i=>{D.idx.T0=i;D.dorKey=DORKEYS[i];D.dorScore=[90,70,40,75][i];}},
  {id:'T1',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 2 de 8',
   q:'Qual o volume aproximado do seu patrimônio investido hoje?',
   sub:'Operações estruturadas ganham eficiência a partir de um patamar mínimo.',
   opts:['Menos de R$ 50 mil','Entre R$ 50 mil e R$ 100 mil','Entre R$ 100 mil e R$ 500 mil','Acima de R$ 500 mil'],
-  apply:i=>{D.idx.T1=i;D.capBase=[0,1,3,4][i];},
-  insights:['Dá pra começar com estruturas mais simples — e crescer a partir delas.','Dá pra começar com estruturas mais simples — e crescer a partir delas.','Faixa ideal para estruturas com capital protegido — é exatamente onde elas fazem mais diferença.','Nesse patamar dá pra montar mais de uma estrutura ao mesmo tempo. Espaço de sobra pra proteger e capturar alta.']},
+  apply:i=>{D.idx.T1=i;D.capBase=[0,1,3,4][i];}},
  {id:'T2',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 3 de 8',
   q:'Como é a sua experiência com renda variável hoje?',
-  sub:'Isso só calibra a linguagem da sua recomendação.',
+  sub:null,
   opts:['Nunca investi em ações','Já investi, mas saí por conta dos riscos','Invisto regularmente, mas sem proteção','Invisto e conheço opções/derivativos'],
-  apply:i=>{D.idx.T2=i;D.expSc=[0,1,3,4][i];},
-  insights:[null,'Quem saiu por medo da queda é exatamente quem mais ganha com proteção de capital.','Investir sem proteção é dirigir sem cinto. Dá pra mudar isso sem complicar a sua vida.',null]},
+  apply:i=>{D.idx.T2=i;D.expSc=[0,1,3,4][i];}},
  {id:'T3',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 4 de 8',
   q:'Você já tem assessor de investimentos hoje?',
-  sub:'Saber isso ajuda a entender o suporte que você recebe.',
+  sub:null,
   opts:['Não, invisto por conta própria','Tenho, mas não estou satisfeito','Tenho e estou satisfeito, mas quero mais opções','Não tenho e estou buscando um'],
-  apply:i=>{D.idx.T3=i;D.advSc=[1,4,2,4][i];},
-  insights:[null,'Vale saber: dá pra acessar essas estruturas sem trocar de corretora nem brigar com seu assessor atual.',null,'A assessoria da Focus é gratuita — a única exigência é ter conta na XP.']},
+  apply:i=>{D.idx.T3=i;D.advSc=[1,4,2,4][i];}},
  {id:'T4',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 5 de 8',
   q:'Quanto do seu patrimônio você consideraria destinar a uma operação como essa?',
   sub:'É só uma hipótese — ajuda a desenhar a estrutura no tamanho certo.',
   opts:['Até R$ 50 mil','Entre R$ 50 e R$ 150 mil','Entre R$ 150 e R$ 500 mil','Acima de R$ 500 mil'],
-  apply:i=>{D.idx.T4=i;D.capAloc=[0,2,3,4][i];},
-  insights:['Anotado. Nesse tamanho, a estrutura começa enxuta — e cresce junto com você.','Anotado. Essa faixa já permite uma estrutura de proteção bem calibrada.','Bom tamanho de trabalho: dá pra desenhar proteção e upside com folga de parâmetros.','Nesse porte, dá pra montar mais de uma estrutura em paralelo — proteção e captura ao mesmo tempo.']},
+  apply:i=>{D.idx.T4=i;D.capAloc=[0,2,3,4][i];}},
  {id:'T5',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 6 de 8',
   q:'Se fizer sentido pra você, quando gostaria de começar?',
   sub:'Sem compromisso — é só pra entender o seu momento.',
   opts:['Assim que possível','Nos próximos 30 a 60 dias','Quero entender melhor antes de decidir','Por ora, só estou pesquisando'],
-  apply:i=>{D.idx.T5=i;D.intSc=[100,75,40,10][i];},
-  insights:['Perfeito. Quando a decisão já amadureceu, a gente só precisa montar a estrutura certa.',null,null,'Sem pressa nenhuma. Pesquisar antes é exatamente o que um bom investidor faz.']},
+  apply:i=>{D.idx.T5=i;D.intSc=[100,75,40,10][i];}},
  {id:'T6',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 7 de 8',
   q:'Quando te falam em proteger 100% do seu capital na bolsa, o que passa pela sua cabeça?',
   sub:null,
   opts:['Parece bom demais pra ser verdade','Já ouvi falar, mas não sei como funciona','Sei que existe e quero fazer melhor','Já uso esse tipo de estrutura'],
   bastidor:[
-    'Eu ouço "parece bom demais" o tempo todo — e você está certo em desconfiar. Por isso eu não peço fé, eu mostro: no Banco do Brasil, a estrutura protegia o capital na queda e ainda capturava boa parte da alta. Cenários desenhados antes de entrar — não promessa.',
-    'Faz sentido não saber — isso não é ensinado por aí. Em resumo: capital protegido significa que a estrutura é desenhada para, no vencimento, você receber pelo menos o que investiu. Foi assim no Banco do Brasil: proteção na queda e captura de boa parte da alta.',
-    'Ótimo, você já entende o valor. Então vou direto ao ponto: dá pra combinar proteção com participação na alta — no Banco do Brasil, o desenho protegia o capital e capturava boa parte da subida. O jogo passa a ser calibrar o teto ao seu objetivo.',
-    'Perfeito, você já conhece o instrumento. Aí a conversa muda de patamar: em vez de proteção básica, otimizamos teto e custo — como no caso do Banco do Brasil — ajustando cada parâmetro ao que você quer.'
+    'Você está certo em desconfiar — por isso eu não peço fé, eu mostro: no Banco do Brasil, a estrutura protegia o capital na queda e ainda capturava boa parte da alta.',
+    'Capital protegido significa que a estrutura é desenhada para, no vencimento, você receber pelo menos o que investiu. Foi assim no Banco do Brasil.',
+    'Então vou direto: dá pra combinar proteção com participação na alta, como no Banco do Brasil. O jogo é calibrar o teto ao seu objetivo.',
+    'Então a conversa muda de patamar: em vez de proteção básica, otimizamos teto e custo, ajustando cada parâmetro ao que você quer.'
   ],
   nextLabel:'Próxima'},
  {id:'T7',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 8 de 8',
@@ -291,10 +281,10 @@ const Q=[
   sub:null,
   opts:['Com certeza, é exatamente o que procuro','Provavelmente sim, se eu entender bem','Talvez, preciso ver funcionando','Não sei, ainda tenho dúvidas'],
   bastidor:[
-    'É esse instinto que protege patrimônio. Lembra da Americanas? Quem estava com a estrutura montada preservou o capital conforme os parâmetros da operação. A gente monta essa rede antes, nunca depois.',
-    'Justo — entender primeiro é o certo. Um exemplo real: na Americanas, quem tinha a estrutura montada preservou a posição, enquanto a ação despencou mais de 90%. Proteger primeiro, capturar a alta depois.',
-    'Ver funcionando é o que convence de verdade. Dois casos reais: na Americanas, quem tinha a proteção montada preservou o capital enquanto a ação despencava; na Vale, a estrutura permitiu sair antes da queda e recomprar mais barato depois. Mesma lógica, situações diferentes.',
-    'Sem problema ter dúvida — é honesto. Só guarda esse caso: na Americanas, a estrutura preservou o capital de quem a tinha montado. Não é sobre adivinhar a queda, é sobre estar protegido quando ela vem.'
+    'É esse instinto que protege patrimônio. Na Americanas, quem tinha a estrutura montada preservou o capital — a rede se monta antes, nunca depois.',
+    'Entender primeiro é o certo. Na Americanas, quem tinha a estrutura montada preservou a posição enquanto a ação despencou mais de 90%.',
+    'Dois casos reais: na Americanas, a proteção preservou o capital na queda; na Vale, permitiu sair antes e recomprar mais barato depois.',
+    'Dúvida é honesto. Só guarda esse caso: na Americanas, a estrutura preservou o capital de quem a tinha montado.'
   ],
   nextLabel:'Ver meu diagnóstico'}
 ];
@@ -337,17 +327,15 @@ function render(){
   const answered=prev!==undefined;
   const nextLabel=q.nextLabel||'Avançar';
   a.innerHTML=`<div class="card">
-    <div class="itoast" id="itoast" aria-live="polite"><i class="ti ti-bulb" aria-hidden="true"></i><span id="itxt"></span></div>
     <span class="qtag ${q.tag}">${q.tagtxt}</span>
     <h2 class="qt" id="qtext" tabindex="-1">${q.q}</h2>${q.sub?`<div class="qs">${q.sub}</div>`:''}
     <div class="opts" role="radiogroup" aria-labelledby="qtext">${q.opts.map((o,i)=>`<button class="ob ${prev===i?'sel':''}" role="radio" aria-checked="${prev===i}" data-i="${i}" onclick="QZ_pick(${i})"><span class="le" aria-hidden="true">${prev===i?'<i class="ti ti-check"></i>':L[i]}</span><span>${o}</span></button>`).join('')}</div>
-    ${q.tipo==='crenca'?`<div class="ex" id="ex" style="display:${answered?'block':'none'}"><div class="who"><i class="ti ti-quote" aria-hidden="true"></i>André Momberger</div><span id="extxt">${answered?q.bastidor[prev]:''}</span><div class="calib">Não tem resposta certa aqui — isso só calibra o tom da sua recomendação. A maioria erra, e tudo bem.</div></div>`:''}
+    ${q.tipo==='crenca'?`<div class="ex" id="ex" style="display:${answered?'block':'none'}"><div class="who"><i class="ti ti-quote" aria-hidden="true"></i>André Momberger</div><span id="extxt">${answered?q.bastidor[prev]:''}</span><div class="calib">Não tem resposta certa aqui.</div></div>`:''}
     <div class="navrow">
       ${cur>0?`<button class="btn-back" onclick="QZ_back()"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i> Voltar</button>`:'<span class="navspace"></span>'}
       <button class="btn-gold ${answered?'':'dis'}" id="nxt" onclick="QZ_advance()" aria-disabled="${answered?'false':'true'}">${nextLabel} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
     </div>
   </div>`;
-  if(answered && q.tipo!=='crenca' && q.insights && q.insights[prev] && !RM){$('itxt').textContent=q.insights[prev];$('itoast').classList.add('show');}
   if(QZ_booted){const qt=$('qtext');if(qt)try{qt.focus({preventScroll:true});}catch(e){}}
   ans=false;save();ph();
 }
@@ -356,8 +344,7 @@ window.QZ_pick=i=>{
   const q=Q[cur];
   D.idx[q.id]=i; if(q.apply)q.apply(i);
   document.querySelectorAll('.ob').forEach(b=>{const bi=+b.dataset.i;const on=bi===i;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on);b.querySelector('.le').innerHTML=on?'<i class="ti ti-check"></i>':['A','B','C','D'][bi];});
-  if(q.tipo==='crenca'){ $('extxt').textContent=q.bastidor[i]; $('ex').style.display='block'; $('itoast').classList.remove('show'); }
-  else { const ins=q.insights?q.insights[i]:null; if(ins&&!RM){$('itxt').textContent=ins;$('itoast').classList.add('show');} else $('itoast').classList.remove('show'); }
+  if(q.tipo==='crenca'){ $('extxt').textContent=q.bastidor[i]; $('ex').style.display='block'; }
   const nx=$('nxt'); if(nx){nx.classList.remove('dis');nx.setAttribute('aria-disabled','false');}
   save();ph();
 };
@@ -434,7 +421,7 @@ function renderUnqualified(arch){
       <label for="nu-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
       <input type="email" id="nu-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="nu-err">
       <div class="uerr" id="nu-err" role="alert">Informe um e-mail válido</div>
-      <label class="consent"><input type="checkbox" id="nu-consent"><span>Autorizo a <b>Focus Invest AAI</b> a me enviar conteúdos e me contatar, conforme a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso revogar quando quiser.</span></label>
+      <label class="consent"><input type="checkbox" id="nu-consent"><span>Autorizo o envio de conteúdos da Focus Invest e concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD).</span></label>
       <div class="uerr" id="nu-cerr" role="alert">É preciso autorizar para receber os conteúdos</div>
       <button class="btn-gold" onclick="QZ_nurture()">Quero ser avisado <i class="ti ti-bell" style="font-size:15px" aria-hidden="true"></i></button>
     </div>`:''}
@@ -512,7 +499,7 @@ function renderQualified(arch){
       <div class="lockedc ${teaser?'blurred':''}" id="lockedc" ${teaser?'inert aria-hidden="true"':''}>${lockedInner}</div>
       ${teaser?`<div class="unlock" id="unlock">
         <div class="ut">Seu diagnóstico está pronto.</div>
-        <div class="ud">Deixa seu nome, WhatsApp e e-mail pra liberar a recomendação completa. Você recebe a análise na hora — e, se fizer sentido pro seu momento, o time da Focus te chama uma única vez. Sem esteira de vendas.</div>
+        <div class="ud">Deixa seus dados pra liberar sua análise completa — você recebe na hora, sem spam.</div>
         <label for="u-name" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu nome</label>
         <input type="text" id="u-name" placeholder="Seu nome" autocomplete="name" aria-describedby="u-nerr">
         <div class="uerr" id="u-nerr" role="alert">Informe seu nome</div>
@@ -523,10 +510,9 @@ function renderQualified(arch){
         <label for="u-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
         <input type="email" id="u-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="u-eerr">
         <div class="uerr" id="u-eerr" role="alert">Informe um e-mail válido</div>
-        <label class="consent"><input type="checkbox" id="u-consent"><span>Autorizo a <b>Focus Invest AAI</b> (controladora dos meus dados) a me contatar para fins de assessoria de investimentos, incluindo o compartilhamento com a XP quando necessário. Concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e posso revogar este consentimento a qualquer momento pelos canais de contato (LGPD, Lei nº 13.709/2018).</span></label>
+        <label class="consent"><input type="checkbox" id="u-consent"><span>Autorizo o contato da Focus Invest e concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso cancelar quando quiser.</span></label>
         <div class="uerr" id="u-cerr" role="alert">É preciso autorizar o contato para liberar sua análise</div>
         <button class="btn-gold glow" onclick="QZ_unlock()">Liberar minha recomendação <i class="ti ti-lock-open" style="font-size:15px"></i></button>
-        <div class="consent" style="justify-content:center;cursor:default"><i class="ti ti-shield-check" style="font-size:13px;color:var(--gd)"></i> Sem robô, sem spam. É o time da Focus, não uma esteira de vendas.</div>
       </div>`:''}
     </div>
     ${!teaser?`<div class="botrow"><button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button></div>`:''}
