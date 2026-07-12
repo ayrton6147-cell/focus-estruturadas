@@ -132,7 +132,7 @@ const tier=P.get('tier')||'qualificado';const dor=P.get('dor')||'protecao';
 const sc=+(P.get('sc')||0),ci=+(P.get('ci')||0),ca=+(P.get('ca')||0),ei=+(P.get('ei')||0),ai=+(P.get('ai')||0),ti=+(P.get('ti')||3),fam=+(P.get('fam')||0);
 const CAPL=['Menos de R$ 50 mil','R$ 50–100 mil','R$ 100–500 mil','Acima de R$ 500 mil'];
 const EXPL=['sem experiência em renda variável','com experiência interrompida por medo do risco','que investe, mas sem proteção','que já opera com derivativos'];
-const ADVL=['sem assessor hoje','com um assessor que não te satisfaz','com assessor, mas em busca de mais opções','em busca de um assessor'];
+const ADVL=['sem assessor','com um assessor que não te satisfaz','com assessor, mas em busca de mais opções','em busca de um assessor'];
 const TKL=['Até R$ 50 mil','R$ 50–150 mil','R$ 150–500 mil','Acima de R$ 500 mil'];
 const TML=['imediato','nos próximos 30–60 dias','ainda estudando','em pesquisa'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -212,6 +212,8 @@ $('meta').innerHTML=`<span><b>Perfil:</b> ${A.n}</span><span><b>Emitido em:</b> 
 const structs=STRUCTS[dor]||STRUCTS.orientacao;
 const caso=CASO[dor]||CASO.orientacao;
 const alloc=TKL[ca];
+const fr=s=>s.replace(/^[A-ZÀ-Ü](?=[a-zà-ü])/,c=>c.toLowerCase()); // minúscula no meio da frase, sem afetar "R$"
+const allocFrase=fr(alloc);
 
 const tierIntro={
   prioritario:`${primeiro}, seu perfil reúne os três sinais que mais importam: você tem capacidade, clareza da sua dor e momento para agir. As estruturas abaixo foram selecionadas exatamente para o seu caso.`,
@@ -240,7 +242,7 @@ $('content').innerHTML=`
   <div class="sec">
     <div class="lbl"><i class="ti ti-stethoscope"></i> Seu diagnóstico</div>
     <h2>O que os seus dados revelam</h2>
-    <p>Você é um investidor <b>${EXPL[ei]}</b> e hoje está <b>${ADVL[ai]}</b>. Seu patrimônio está na faixa <b>${CAPL[ci]}</b> e você consideraria alocar <b>${TKL[ca]}</b> nesse tipo de operação, com horizonte <b>${TML[ti]}</b>.</p>
+    <p>Você é um investidor <b>${EXPL[ei]}</b> e hoje está <b>${ADVL[ai]}</b>. Seu patrimônio está na faixa <b>${fr(CAPL[ci])}</b> e você consideraria alocar <b>${allocFrase}</b> nesse tipo de operação, com horizonte <b>${TML[ti]}</b>.</p>
     <p>O ponto central: a sua principal preocupação hoje aponta para <em>${dor==='protecao'?'proteger o capital contra quedas fortes':dor==='timing'?'não depender de acertar o momento de comprar e vender':dor==='parado'?'fazer o capital parado render com segurança':'ter orientação real, não venda de produto'}</em>. É exatamente isso que as operações estruturadas endereçam — e é por isso que elas fazem sentido no seu caso.</p>
   </div>
 
@@ -254,7 +256,7 @@ $('content').innerHTML=`
   <div class="sec">
     <div class="lbl"><i class="ti ti-stack-2"></i> Estruturas recomendadas para o seu perfil</div>
     <h2>Três caminhos possíveis</h2>
-    <p style="margin-bottom:16px">Selecionadas a partir da sua dor e do seu momento. Na conversa, o time desenha a que melhor se encaixa — no tamanho de <b>${alloc.toLowerCase()}</b>.</p>
+    <p style="margin-bottom:16px">Selecionadas a partir da sua dor e do seu momento. Na conversa, o time desenha a que melhor se encaixa — no tamanho de <b>${allocFrase}</b>.</p>
     ${structs.map(s=>`<div class="struct"><h3><i class="ti ${s.i}"></i> ${s.t}<span class="stag">${s.tag}</span></h3><p>${s.d}</p><div class="rec"><i class="ti ti-arrow-badge-right" style="font-size:15px"></i><span>${s.r}</span></div></div>`).join('')}
     <p style="font-size:11px;color:var(--tx2);opacity:.85;line-height:1.55;margin-top:10px">Material educativo — não constitui recomendação de investimento. Operações com derivativos envolvem riscos, incluindo a possibilidade de perdas superiores aos valores investidos. A proteção refere-se aos parâmetros definidos na montagem e ao vencimento da estrutura, sujeita ao risco de crédito do emissor. A adequação ao seu perfil (suitability) é feita formalmente pelo time antes de qualquer operação.</p>
   </div>
@@ -276,14 +278,14 @@ $('content').innerHTML=`
     <h2>Como sair do papel</h2>
     <ol class="steps">
       <li><b>Agende a conversa gratuita</b> com o time da Focus — é individual e sem compromisso.</li>
-      <li><b>O time desenha a estrutura</b> no seu tamanho (${alloc.toLowerCase()}), com todos os cenários na mesa.</li>
+      <li><b>O time desenha a estrutura</b> no seu tamanho (${allocFrase}), com todos os cenários na mesa.</li>
       <li><b>Você decide no seu ritmo.</b> A única exigência para operar é ter conta na XP com a Focus como assessoria — e a gente te orienta nisso.</li>
     </ol>
   </div>
 `;
 
 window.R_wa=()=>{const msg=encodeURIComponent(`Olá! Recebi minha análise de operações estruturadas (perfil: ${A.n}). Sou o(a) ${primeiro} e gostaria de conversar sobre montar a estrutura no meu caso.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
-window.R_agendar=()=>{const q=new URLSearchParams({n:nome,w:w,e:'',p:tier==='prioritario'?'prioritario':'compativel',tk:TKL[ca],tm:TML[ti],dor:dor,sc:String(sc)}).toString();location.href='agendamento.html?'+q;};
+window.R_agendar=()=>{const q=new URLSearchParams({n:nome,w:'',e:'',p:tier==='prioritario'?'prioritario':'compativel',tk:TKL[ca],tm:TML[ti],dor:dor,sc:String(sc)}).toString();location.href='agendamento.html?'+q;};
 function toast(m){const n=$('notice');n.textContent=m;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2600);}
 window.R_pdf=async()=>{
   try{ if(document.fonts&&document.fonts.ready){await document.fonts.ready;} }catch(e){}

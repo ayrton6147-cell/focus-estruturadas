@@ -559,7 +559,7 @@ window.QZ_unlock=()=>{
   if(!res.querySelector('.botrow')){const bd=document.createElement('div');bd.className='botrow';bd.innerHTML=`<button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button>`;res.appendChild(bd);}
   setTimeout(ph,450);
 };
-function reportParams(){return new URLSearchParams({n:lead.name||'Investidor',tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
+function reportParams(){return new URLSearchParams({n:(lead.name||'Investidor').trim().split(/\s+/)[0],tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
 window.QZ_report=()=>{window.open('relatorio.html?'+reportParams(),'_blank');};
 window.QZ_wa=()=>{const nm=(lead.name||'Investidor').split(' ')[0];const arch=archetype().name;const msg=encodeURIComponent(`Olá! Fiz o diagnóstico de operações estruturadas. Meu perfil: ${arch}. Sou o(a) ${nm} e quero receber minha análise completa.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
 window.QZ_go=perfil=>{
