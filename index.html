@@ -106,8 +106,6 @@
 .unlock input{width:100%;max-width:340px;background:var(--nv3);border:1px solid var(--hl);border-radius:9px;padding:12px 14px;font-size:16px;color:var(--tx);font-family:inherit;outline:none;text-align:center}
 .unlock input:focus{border-color:var(--gd)}
 .unlock .uerr{font-size:11.5px;color:#f28b8b;display:none}
-.unlock .phint{font-size:11.5px;color:var(--gd-l);display:none;margin-top:-2px}
-.unlock .phint b{font-weight:600;letter-spacing:.3px}
 .consent{display:flex;align-items:flex-start;gap:8px;max-width:360px;font-size:11px;color:var(--tx2);line-height:1.5;text-align:left;cursor:pointer}
 .consent input{width:16px;height:16px;flex-shrink:0;margin-top:1px;accent-color:var(--gd);cursor:pointer}
 .consent a{color:var(--gd-l)}
@@ -204,6 +202,17 @@ const WA_TEAM='555195107857';
 function phoneNat(raw){let d=(raw||'').replace(/\D/g,'').replace(/^0+/,'');if(d.startsWith('55')&&d.length>=12)d=d.slice(2);return d;}
 function normPhone(raw){const nat=phoneNat(raw);return nat?'+55'+nat:'';}
 function phoneValid(raw){const d=phoneNat(raw);if(d.length===11)return d[2]==='9';if(d.length===10)return true;return false;}
+/* Máscara progressiva: (11) 98658-0916 — aplica enquanto digita */
+function phoneMask(v){
+  let d=(v||'').replace(/\D/g,'');
+  if(d.startsWith('55')&&d.length>11)d=d.slice(2);
+  d=d.slice(0,11);
+  if(!d)return '';
+  if(d.length<=2)return '('+d;
+  if(d.length<=6)return '('+d.slice(0,2)+') '+d.slice(2);
+  if(d.length<=10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
+  return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+}
 var PARENT_ORIGIN=((document.querySelector('meta[name="focus-parent-origin"]')||{}).content)||'*';
 function ph(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);try{parent.postMessage({focusFunil:'height',height:h},PARENT_ORIGIN);}catch(e){}}
 
@@ -455,7 +464,7 @@ function renderQualified(arch){
   const lockedInner=`
     <div class="report-cta">
       <h4><i class="ti ti-file-analytics" style="font-size:16px;color:var(--gd);vertical-align:-2px"></i> Sua análise completa está liberada</h4>
-      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos. Você recebe no seu WhatsApp e e-mail.</p>
+      <p>Um relatório aprofundado do seu perfil: estruturas recomendadas, cenários e próximos passos.</p>
       <div class="andre-note"><span class="an-av">AM</span><span>${andreNote}</span></div>
       <button class="btn-gold glow" style="width:100%" onclick="QZ_report()">Ver minha análise completa <i class="ti ti-arrow-right"></i></button>
       <button class="wa-sec" onclick="QZ_wa()"><i class="ti ti-brand-whatsapp" style="font-size:15px"></i> Prefiro falar com o time no WhatsApp</button>
@@ -504,8 +513,7 @@ function renderQualified(arch){
         <input type="text" id="u-name" placeholder="Seu nome" autocomplete="name" aria-describedby="u-nerr">
         <div class="uerr" id="u-nerr" role="alert">Informe seu nome</div>
         <label for="u-phone" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu WhatsApp com DDD</label>
-        <input type="tel" id="u-phone" placeholder="WhatsApp — DDD + número (ex.: 51 99999-9999)" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-hint u-err" oninput="QZ_phoneHint()">
-        <div class="phint" id="u-hint" aria-live="polite"></div>
+        <input type="tel" id="u-phone" placeholder="WhatsApp — (51) 99999-9999" inputmode="numeric" autocomplete="tel-national" aria-describedby="u-err" oninput="QZ_phoneMask(this)">
         <div class="uerr" id="u-err" role="alert">Informe DDD + número (ex.: 51 99999-9999)</div>
         <label for="u-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
         <input type="email" id="u-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="u-eerr">
@@ -578,7 +586,7 @@ window.QZ_nurture=()=>{
   $('nurture').innerHTML=`<div class="nurture-ok"><i class="ti ti-circle-check" aria-hidden="true"></i><span><b>Combinado.</b> Quando as estruturas fizerem sentido pro seu momento, você vai ser o primeiro a saber. Enquanto isso, chega conteúdo bom por e-mail — sem spam.</span></div>`;
   ph();
 };
-window.QZ_phoneHint=()=>{const el=$('u-hint');if(!el)return;const v=$('u-phone').value;if(phoneValid(v)){el.innerHTML='Vamos registrar como: <b>'+normPhone(v)+'</b>';el.style.display='block';$('u-err').style.display='none';}else{el.style.display='none';}};
+window.QZ_phoneMask=el=>{el.value=phoneMask(el.value);if(phoneValid(el.value)){$('u-err').style.display='none';el.removeAttribute('aria-invalid');}};
 window.QZ_editar=()=>{$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';cur=Q.length-1;ans=false;render();ph();};
 window.QZ_reset=()=>{clearSaved();resetState();$('ra').style.display='none';$('ra').innerHTML='';$('qa').style.display='block';render();ph();};
 window.QZ_save=()=>{
