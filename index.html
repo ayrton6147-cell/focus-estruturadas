@@ -84,18 +84,10 @@
 .res h2{font-size:19px;font-weight:500;color:#fff;line-height:1.4;margin-bottom:8px}
 .res h2 em{font-style:normal;color:var(--gd);font-weight:600}
 .anchor{font-size:13.5px;color:var(--gd-l);line-height:1.6;font-style:italic;max-width:520px;margin:0 auto 16px}
-.fit{display:flex;flex-direction:column;align-items:center;margin:4px 0 18px}
-.fit .fv{font-size:40px;font-weight:600;color:var(--gd);line-height:1}
-.fit .fl{font-size:11px;color:var(--tx2);margin-top:3px;letter-spacing:.4px}
-.fit .fbar{width:160px;height:5px;background:var(--nv);border-radius:3px;overflow:hidden;margin-top:9px}
-.fit .fbf{height:100%;background:linear-gradient(90deg,var(--gd-d),var(--gd-l));border-radius:3px;width:0;transition:width 1s var(--ease)}
-.mts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.mt{background:var(--nv);border:1px solid var(--hl);border-radius:11px;padding:11px 13px;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.mt.in{opacity:1;transform:translateY(0)}
-.mt .ml{font-size:11px;color:var(--tx2);display:flex;align-items:center;gap:5px}
-.mt .mv{font-size:15px;font-weight:600;color:#fff;margin:3px 0 6px}
-.mt .mbar{height:5px;background:var(--nv3);border-radius:3px;overflow:hidden}
-.mt .mbf{height:100%;border-radius:3px;width:0;transition:width .7s var(--ease)}
+.rlines{display:flex;flex-direction:column;gap:6px;margin:2px 0 18px}
+.rl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);line-height:1.5}
+.rl i{color:var(--gd);font-size:15px;flex-shrink:0}
+.rl b{color:#fff;font-weight:500}
 
 .lockedz{position:relative;margin-top:4px}
 .lockedc{transition:filter .45s var(--ease)}
@@ -164,7 +156,7 @@
 .foot .legal{font-size:11px;color:var(--tx2);opacity:.85;line-height:1.55;text-align:left}
 .QZ button:focus-visible,.QZ input:focus-visible,.QZ a:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 @media (max-width:480px){.sp-t{display:none}.head h1{font-size:16.5px}.foot .legal{text-align:left}}
-@media (prefers-reduced-motion:reduce){.fade-in,.seal,.mt,.fit .fbf,.mbf,.btn-gold.glow,.ob.sel .le{animation:none!important;transition:none!important}.lockedc.blurred{filter:none}.mt{opacity:1;transform:none}.ob:hover,.btn-gold:hover,.btn-ghost:hover,.btn-back:hover{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.fade-in,.seal,.btn-gold.glow,.ob.sel .le{animation:none!important;transition:none!important}.lockedc.blurred{filter:none}.ob:hover,.btn-gold:hover,.btn-ghost:hover,.btn-back:hover{transform:none!important}}
 </style>
 
 <noscript><div style="max-width:680px;margin:0 auto;background:#123245;color:#fff;font-family:Poppins,sans-serif;border-radius:16px;padding:28px;text-align:center">Este diagnóstico precisa de JavaScript. Se preferir, fale direto com o time da Focus: <a href="https://focusinvestimentos.com/contato/" style="color:#bfa174">focusinvestimentos.com/contato</a></div></noscript>
@@ -443,12 +435,7 @@ function renderUnqualified(arch){
 }
 function renderQualified(arch){
   const teaser=!(lead&&lead.consent); // já capturado? renderiza direto desbloqueado
-  const capV=R.CAP>=66?'Alta':R.CAP>=33?'Média':'Inicial';
-  const intV=R.INT>=75?'Imediata':R.INT>=40?'30–60 dias':'Explorando';
   const necV=R.DOR>=75?'Alta':R.DOR>=50?'Média':'Baixa';
-  const colC=R.CAP>=66?'var(--ok)':R.CAP>=33?'var(--gd)':'#d99a3a';
-  const colI=R.INT>=75?'var(--ok)':R.INT>=40?'var(--gd)':'#d99a3a';
-  const colN=R.DOR>=75?'var(--ok)':R.DOR>=50?'var(--gd)':'#d99a3a';
   const cs=caseFor();
   let anchor;
   if(D.dorKey==='protecao')anchor='O seu problema nunca foi a bolsa — foi operar sem proteção. Isso a gente resolve numa conversa.';
@@ -497,12 +484,9 @@ function renderQualified(arch){
       <h2 id="reshead">Seu diagnóstico está pronto.</h2>
       <div class="anchor" id="resanchor" style="${teaser?'display:none':''}">${anchor}</div>
     </div>
-    <div class="fit" role="img" aria-label="Ponto de aderência ao perfil: ${R.score} de 100"><div class="fv" id="fitv" aria-hidden="true">0</div><div class="fl">PONTO DE ADERÊNCIA</div><div class="fbar"><div class="fbf" id="fitbar"></div></div></div>
-    <div class="mts" id="mts">
-      <div class="mt"><div class="ml"><i class="ti ti-wallet" style="font-size:13px"></i> Capacidade</div><div class="mv">${capV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.CAP)}" style="background:${colC}"></div></div></div>
-      <div class="mt"><div class="ml"><i class="ti ti-flame" style="font-size:13px"></i> Intenção</div><div class="mv">${intV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.INT)}" style="background:${colI}"></div></div></div>
-      <div class="mt"><div class="ml"><i class="ti ti-target" style="font-size:13px"></i> Sua necessidade</div><div class="mv">${necV}</div><div class="mbar"><div class="mbf" data-w="${Math.round(R.DOR)}" style="background:${colN}"></div></div></div>
-      <div class="mt"><div class="ml"><i class="ti ti-book" style="font-size:13px"></i> Jornada de aprendizado</div><div class="mv">${famLabel()}</div><div class="mbar"><div class="mbf" data-w="${famVal()>=3?100:famVal()>=1?60:30}" style="background:var(--gd)"></div></div></div>
+    <div class="rlines">
+      <div class="rl"><i class="ti ti-target" aria-hidden="true"></i><span>Sua necessidade de proteção: <b>${necV}</b></span></div>
+      <div class="rl"><i class="ti ti-book" aria-hidden="true"></i><span>Sua familiaridade com estruturadas: <b>${famLabel()}</b></span></div>
     </div>
     <div class="lockedz">
       <div class="lockedc ${teaser?'blurred':''}" id="lockedc" ${teaser?'inert aria-hidden="true"':''}>${lockedInner}</div>
@@ -531,14 +515,7 @@ function renderQualified(arch){
       ? `${nm}, seu perfil é <em>exatamente</em> para quem essas estruturas foram desenhadas.`
       : `${nm}, faz <em>total sentido</em> essas estruturas entrarem no seu radar.`;
   }
-  animateMeters();ph();
-}
-function animateMeters(){
-  const fitTarget=R.score;
-  if(RM){$('fitv').textContent=fitTarget;$('fitbar').style.width=fitTarget+'%';document.querySelectorAll('.mt').forEach(m=>{m.classList.add('in');m.querySelector('.mbf').style.width=m.querySelector('.mbf').dataset.w+'%';});ph();return;}
-  setTimeout(()=>{$('fitbar').style.width=fitTarget+'%';},60);
-  let s=null;function cu(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/900);$('fitv').textContent=Math.round(p*fitTarget);if(p<1)requestAnimationFrame(cu);else ph();}requestAnimationFrame(cu);
-  document.querySelectorAll('.mt').forEach((m,k)=>{setTimeout(()=>{m.classList.add('in');const f=m.querySelector('.mbf');f.style.width=f.dataset.w+'%';if(k===3)setTimeout(ph,400);},120+k*150);});
+  ph();
 }
 function emailValid(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
 window.QZ_unlock=()=>{
