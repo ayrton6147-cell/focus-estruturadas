@@ -129,12 +129,12 @@ const nome=esc((P.get('n')||'Investidor').trim().replace(/[<>]/g,'').slice(0,40)
 const primeiro=nome.split(' ')[0];
 const REF='FOCUS-'+(Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36)).toUpperCase().slice(-6);
 const tier=P.get('tier')||'qualificado';const dor=P.get('dor')||'protecao';
-const sc=+(P.get('sc')||0),ci=+(P.get('ci')||0),ca=+(P.get('ca')||0),ei=+(P.get('ei')||0),ai=+(P.get('ai')||0),ti=+(P.get('ti')||3),fam=+(P.get('fam')||0);
-const CAPL=['Menos de R$ 50 mil','R$ 50–100 mil','R$ 100–500 mil','Acima de R$ 500 mil'];
+const sc=+(P.get('sc')||0),ci=+(P.get('ci')||0),ca=+(P.get('ca')||0),ei=+(P.get('ei')||0),ai=+(P.get('ai')||0),og=+(P.get('og')||0),fam=+(P.get('fam')||0);
+const CAPL=['Menos de R$ 100 mil','R$ 100–500 mil','R$ 500 mil–1 mi','Acima de R$ 1 mi'];
 const EXPL=['sem experiência em renda variável','com experiência interrompida por medo do risco','que investe, mas sem proteção','que já opera com derivativos'];
 const ADVL=['sem assessor','com um assessor que não te satisfaz','com assessor, mas em busca de mais opções','em busca de um assessor'];
 const TKL=['Até R$ 50 mil','R$ 50–150 mil','R$ 150–500 mil','Acima de R$ 500 mil'];
-const TML=['imediato','nos próximos 30–60 dias','ainda estudando','em pesquisa'];
+const OBJG=['ganho de capital','renda passiva','sucessão patrimonial','proteção do capital'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 function arch(){
@@ -142,12 +142,12 @@ function arch(){
   if(dor==='timing')return{n:'O Estrategista de Timing',i:'ti-clock-bolt',d:'Sua maior questão é o momento de entrar e sair. Você quer estruturas que reduzam a dependência de acertar o tempo do mercado.'};
   const capHigh=(ci>=3||ca>=3);
   if(capHigh&&ai===2)return{n:'O Patrimonialista',i:'ti-building-bank',d:'Você tem patrimônio relevante e busca eficiência e otimização — proteger e potencializar o que já tem, com método.'};
-  if((ca===0&&ci<=1)||ti===3)return{n:'O Explorador',i:'ti-compass',d:'Você está entendendo o terreno antes de decidir — e essa é a postura certa. Este material é o seu ponto de partida.'};
+  if((ca===0&&ci<=0)||sc<40)return{n:'O Explorador',i:'ti-compass',d:'Você está entendendo o terreno antes de decidir — e essa é a postura certa. Este material é o seu ponto de partida.'};
   return{n:'O Construtor Protegido',i:'ti-shield-check',d:'Você prioriza preservar o que já construiu, participando da bolsa com o risco sob controle.'};
 }
 function famLabel(){return fam>=3?'Avançado':fam>=1?'Informado':'Iniciado';}
 function capV(){const v=((([0,1,3,4][ci])/4)*0.5+(([0,2,3,4][ca])/4)*0.5)*100;return v>=66?'Alta':v>=33?'Média':'Inicial';}
-function intV(){return [100,75,40,10][ti]>=75?'Imediata':[100,75,40,10][ti]>=40?'30–60 dias':'Explorando';}
+function intV(){return sc>=70?'Alta':sc>=45?'Média':'Inicial';}
 function necV(){return dor==='protecao'?'Alta':dor==='orientacao'?'Alta':dor==='timing'?'Média':'Média';}
 
 /* estruturas recomendadas por dor */
@@ -242,7 +242,7 @@ $('content').innerHTML=`
   <div class="sec">
     <div class="lbl"><i class="ti ti-stethoscope"></i> Seu diagnóstico</div>
     <h2>O que os seus dados revelam</h2>
-    <p>Você é um investidor <b>${EXPL[ei]}</b> e hoje está <b>${ADVL[ai]}</b>. Seu patrimônio está na faixa <b>${fr(CAPL[ci])}</b> e você consideraria alocar <b>${allocFrase}</b> nesse tipo de operação, com horizonte <b>${TML[ti]}</b>.</p>
+    <p>Você é um investidor <b>${EXPL[ei]}</b> e hoje está <b>${ADVL[ai]}</b>. Seu patrimônio está na faixa <b>${fr(CAPL[ci])}</b>, seu objetivo é <b>${OBJG[og]}</b> e você consideraria alocar <b>${allocFrase}</b> nesse tipo de operação.</p>
     <p>O ponto central: a sua principal preocupação hoje aponta para <em>${dor==='protecao'?'proteger o capital contra quedas fortes':dor==='timing'?'não depender de acertar o momento de comprar e vender':dor==='parado'?'fazer o capital parado render com segurança':'ter orientação real, não venda de produto'}</em>. É exatamente isso que as operações estruturadas endereçam — e é por isso que elas fazem sentido no seu caso.</p>
   </div>
 
@@ -285,7 +285,7 @@ $('content').innerHTML=`
 `;
 
 window.R_wa=()=>{const msg=encodeURIComponent(`Olá! Recebi minha análise de operações estruturadas (perfil: ${A.n}). Sou o(a) ${primeiro} e gostaria de conversar sobre montar a estrutura no meu caso.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
-window.R_agendar=()=>{const q=new URLSearchParams({n:nome,w:'',e:'',p:tier==='prioritario'?'prioritario':'compativel',tk:TKL[ca],tm:TML[ti],dor:dor,sc:String(sc)}).toString();location.href='agendamento.html?'+q;};
+window.R_agendar=()=>{const q=new URLSearchParams({n:nome,w:'',e:'',p:tier==='prioritario'?'prioritario':'compativel',tk:TKL[ca],dor:dor,sc:String(sc)}).toString();location.href='agendamento.html?'+q;};
 function toast(m){const n=$('notice');n.textContent=m;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2600);}
 window.R_pdf=async()=>{
   try{ if(document.fonts&&document.fonts.ready){await document.fonts.ready;} }catch(e){}

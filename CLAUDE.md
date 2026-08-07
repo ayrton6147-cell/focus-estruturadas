@@ -6,7 +6,7 @@
 
 Quiz interativo de qualificação de leads para a campanha de operações estruturadas da
 Focus Invest (assessoria credenciada XP; porta-voz André Momberger). O lead responde
-8 perguntas; se qualificado (patrimônio ≥ R$ 100 mil), informa nome/WhatsApp/e-mail
+9 perguntas; se qualificado (patrimônio ≥ R$ 100 mil), informa nome/WhatsApp/e-mail
 (todos obrigatórios, com consentimento LGPD) e recebe uma análise personalizada
 (`relatorio.html`) na tela + PDF + WhatsApp do time (5551 95107857).
 
@@ -33,7 +33,9 @@ institucional, minimalista — referência: focusinvestimentos.com/calculadorade
 
 ## Regras de negócio (não mudar sem o Matheus)
 
-- **Gate:** só patrimônio ≥ R$ 100 mil (T1 opções C/D) é qualificado → captura + análise.
+- **Gate:** só patrimônio ≥ R$ 100 mil é qualificado → captura + análise. Faixas T1 (reunião André, ago/2026): `<100k / 100k–500k / 500k–1M / >1M` (corte = índice 0). capBase `[0,3,4,4]`.
+- **9 toques:** T0 dor · TG objetivo (ganho/renda/sucessão/proteção) · T1 patrimônio · T2 experiência · T3 assessor · T4 alocável · T5 **horário de contato** (não é mais "quando começar") · T6/T7 crença.
+- **Intenção** (peso 0,40 no score) agora vem da **T7** (`intVal()`), não do timing — o timing virou horário de contato operacional.
 - **Desqualificado:** mensagem honesta + diagnóstico breve + vídeo. SEM captura de WhatsApp.
 - **Faixa R$ 50–100k:** opt-in de nutrição (só e-mail + consentimento) — evento separado.
 - **Captura:** nome, WhatsApp E e-mail obrigatórios + checkbox LGPD (curto, 2 frases).

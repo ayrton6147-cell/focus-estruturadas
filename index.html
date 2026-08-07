@@ -235,38 +235,45 @@ function captureLead(payload){
 
 const W_INT=0.40,W_CAP=0.30,W_DOR=0.20,W_SOF=0.10;
 const DORKEYS=['protecao','timing','parado','orientacao'];
+const OBJG=['Ganho de capital','Renda passiva','Sucessão patrimonial','Proteção'];
+const HORL=['De manhã','De tarde','De noite','A combinar'];
 const Q=[
- {id:'T0',tipo:'gancho',tag:'crenca',tagtxt:'Diagnóstico · 1 de 8',
+ {id:'T0',tipo:'gancho',tag:'crenca',tagtxt:'Diagnóstico · 1 de 9',
   q:'Antes de tudo: o que mais te incomoda hoje na sua relação com a bolsa?',
   sub:null,
   opts:['Medo de uma queda forte levar meu capital','Nunca sei a hora certa de comprar ou vender','Capital parado rendendo pouco','Falta orientação de verdade, não venda de produto'],
   apply:i=>{D.idx.T0=i;D.dorKey=DORKEYS[i];D.dorScore=[90,70,40,75][i];}},
- {id:'T1',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 2 de 8',
+ {id:'TG',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 2 de 9',
+  q:'Qual o seu principal objetivo nos investimentos atualmente?',
+  sub:null,
+  opts:['Ganho de capital','Renda passiva','Sucessão patrimonial','Proteção'],
+  apply:i=>{D.idx.TG=i;}},
+ {id:'T1',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 3 de 9',
   q:'Qual o volume aproximado do seu patrimônio investido hoje?',
-  sub:'Operações estruturadas ganham eficiência a partir de um patamar mínimo.',
-  opts:['Menos de R$ 50 mil','Entre R$ 50 mil e R$ 100 mil','Entre R$ 100 mil e R$ 500 mil','Acima de R$ 500 mil'],
-  apply:i=>{D.idx.T1=i;D.capBase=[0,1,3,4][i];}},
- {id:'T2',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 3 de 8',
+  sub:null,
+  opts:['Menos de R$ 100 mil','R$ 100 mil a R$ 500 mil','R$ 500 mil a R$ 1 milhão','Acima de R$ 1 milhão'],
+  apply:i=>{D.idx.T1=i;D.capBase=[0,3,4,4][i];}},
+ {id:'T2',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 4 de 9',
   q:'Como é a sua experiência com renda variável hoje?',
   sub:null,
   opts:['Nunca investi em ações','Já investi, mas saí por conta dos riscos','Invisto regularmente, mas sem proteção','Invisto e conheço opções/derivativos'],
   apply:i=>{D.idx.T2=i;D.expSc=[0,1,3,4][i];}},
- {id:'T3',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 4 de 8',
+ {id:'T3',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 5 de 9',
   q:'Você já tem assessor de investimentos hoje?',
   sub:null,
   opts:['Não, invisto por conta própria','Tenho, mas não estou satisfeito','Tenho e estou satisfeito, mas quero mais opções','Não tenho e estou buscando um'],
   apply:i=>{D.idx.T3=i;D.advSc=[1,4,2,4][i];}},
- {id:'T4',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 5 de 8',
+ {id:'T4',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 6 de 9',
   q:'Quanto do seu patrimônio você consideraria destinar a uma operação como essa?',
-  sub:'É só uma hipótese — ajuda a desenhar a estrutura no tamanho certo.',
+  sub:null,
   opts:['Até R$ 50 mil','Entre R$ 50 e R$ 150 mil','Entre R$ 150 e R$ 500 mil','Acima de R$ 500 mil'],
   apply:i=>{D.idx.T4=i;D.capAloc=[0,2,3,4][i];}},
- {id:'T5',tipo:'perfil',tag:'perfil',tagtxt:'Perfil financeiro · 6 de 8',
-  q:'Se fizer sentido pra você, quando gostaria de começar?',
-  sub:'Sem compromisso — é só pra entender o seu momento.',
-  opts:['Assim que possível','Nos próximos 30 a 60 dias','Quero entender melhor antes de decidir','Por ora, só estou pesquisando'],
-  apply:i=>{D.idx.T5=i;D.intSc=[100,75,40,10][i];}},
- {id:'T6',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 7 de 8',
+ {id:'T5',tipo:'perfil',tag:'perfil',tagtxt:'Contato · 7 de 9',
+  q:'Quando fica melhor pra gente falar?',
+  sub:null,
+  opts:['De manhã','De tarde','De noite','Prefiro marcar um horário'],
+  apply:i=>{D.idx.T5=i;}},
+ {id:'T6',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 8 de 9',
   q:'Quando te falam em proteger 100% do seu capital na bolsa, o que passa pela sua cabeça?',
   sub:null,
   opts:['Parece bom demais pra ser verdade','Já ouvi falar, mas não sei como funciona','Sei que existe e quero fazer melhor','Já uso esse tipo de estrutura'],
@@ -277,7 +284,7 @@ const Q=[
     'Então a conversa muda de patamar: em vez de proteção básica, otimizamos teto e custo, ajustando cada parâmetro ao que você quer.'
   ],
   nextLabel:'Próxima'},
- {id:'T7',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 8 de 8',
+ {id:'T7',tipo:'crenca',tag:'crenca',tagtxt:'Como você pensa · 9 de 9',
   q:'Se desse pra montar uma proteção que ajuda a limitar a perda quando uma ação desaba, você usaria?',
   sub:null,
   opts:['Com certeza, é exatamente o que procuro','Provavelmente sim, se eu entender bem','Talvez, preciso ver funcionando','Não sei, ainda tenho dúvidas'],
@@ -289,7 +296,7 @@ const Q=[
   ],
   nextLabel:'Ver meu diagnóstico'}
 ];
-const PROG=[22,38,52,66,80,90,96,100];
+const PROG=[20,32,44,55,65,75,85,94,100];
 
 let cur=0,ans=false;
 let D,lead;
@@ -300,7 +307,7 @@ function save(){try{sessionStorage.setItem('focusQuizV3',JSON.stringify({cur,idx
 function load(){try{const s=JSON.parse(sessionStorage.getItem('focusQuizV3')||'null');if(s&&s.idx&&Object.keys(s.idx).length){D.idx=s.idx;cur=Math.min(s.cur||0,Q.length-1);Q.forEach(q=>{if(D.idx[q.id]!==undefined&&q.apply)q.apply(D.idx[q.id]);});return true;}}catch(e){}return false;}
 function clearSaved(){try{sessionStorage.removeItem('focusQuizV3');}catch(e){}}
 
-function phaseOf(i){return i<=5?0:1}
+function phaseOf(i){return i<=6?0:1}
 const PH=[['Perfil','ti-user'],['Como você pensa','ti-bulb'],['Diagnóstico','ti-chart-bar']];
 function steps(resultPhase){
   const sec=resultPhase?2:phaseOf(cur);
@@ -315,8 +322,8 @@ function steps(resultPhase){
 }
 function setProgress(){
   $('prog').style.width=PROG[cur]+'%';
-  const rem=8-(cur+1);
-  if(cur>=6){$('pmc').textContent='Quase lá, montando seu diagnóstico…';$('pmn').textContent='';}
+  const rem=9-(cur+1);
+  if(cur>=7){$('pmc').textContent='Quase lá, montando seu diagnóstico…';$('pmn').textContent='';}
   else{$('pmc').textContent=rem===1?'Falta só 1 toque para sua recomendação':`Faltam ${rem} toques para sua recomendação`;$('pmn').textContent=PROG[cur]+'%';}
 }
 
@@ -352,20 +359,21 @@ window.QZ_pick=i=>{
 window.QZ_advance=()=>{ if(D.idx[Q[cur].id]===undefined){const rg=document.querySelector('.opts');if(rg)rg.querySelector('.ob')?.focus();return;} track('step',{de:Q[cur].id}); if(cur<Q.length-1){cur++;render();} else showResult(); };
 window.QZ_back=()=>{ if(cur>0){cur--;render();} };
 
-function t7bonus(){return [5,3,1,0][D.idx.T7??3];}
+// Intenção agora vem da T7 ("você usaria?") — compensa o antigo sinal do timing.
+function intVal(){return [100,70,40,15][D.idx.T7??3];}
 function famVal(){return [0,0,1,2][D.idx.T6??0]+[2,2,1,0][D.idx.T7??3];}
 function classify(){
   const CAP=((D.capBase/4)*0.5+(D.capAloc/4)*0.5)*100;
-  const INT=Math.min(100,D.intSc+t7bonus());
+  const INT=intVal();
   const DOR=D.dorScore;
   const SOF=((D.expSc/4)*0.5+(D.advSc/4)*0.5)*100;
   const score=Math.round(W_INT*INT+W_CAP*CAP+W_DOR*DOR+W_SOF*SOF);
   const capGate=(D.capAloc<=1&&D.capBase<=1);
-  const soPesq=D.intSc<=10;
+  const soPesq=INT<=15;
   let tier;
   if(capGate){tier=score>=55?'aquecendo':'construcao';}
   else if(soPesq){tier=score>=50?'qualificado':'aquecendo';}
-  else if(score>=70&&INT>=75)tier='prioritario';
+  else if(score>=70&&INT>=70)tier='prioritario';
   else if(score>=50)tier='qualificado';
   else if(score>=40)tier='aquecendo';
   else tier='construcao';
@@ -376,15 +384,14 @@ function archetype(){
   if(D.dorKey==='timing')return{name:'O Estrategista de Timing',icon:'ti-clock-bolt'};
   const capHigh=(D.capBase>=4||D.capAloc>=4);
   if(capHigh&&D.advSc===2)return{name:'O Patrimonialista',icon:'ti-building-bank'};
-  if((D.capAloc<=1&&D.capBase<=1)||D.intSc<=10)return{name:'O Explorador',icon:'ti-compass'};
+  if((D.capAloc<=1&&D.capBase<=1)||intVal()<=15)return{name:'O Explorador',icon:'ti-compass'};
   return{name:'O Construtor Protegido',icon:'ti-shield-check'};
 }
-const CAPL=['Menos de R$ 50 mil','R$ 50–100 mil','R$ 100–500 mil','Acima de R$ 500 mil'];
+const CAPL=['Menos de R$ 100 mil','R$ 100–500 mil','R$ 500 mil–1 mi','Acima de R$ 1 mi'];
 const EXPL=['Sem experiência em RV','Experiência interrompida','Investe sem proteção','Opera com derivativos'];
 const ADVL=['Sem assessor','Insatisfeito com assessor','Com assessor, quer mais','Buscando assessor'];
 const OBJL=['Proteger o capital','Acertar o timing','Fazer o capital render','Ter orientação real'];
 const TKL=['Até R$ 50 mil','R$ 50–150 mil','R$ 150–500 mil','Acima de R$ 500 mil'];
-const TML=['Imediato','30–60 dias','Estudando','Pesquisando'];
 function famLabel(){const f=famVal();return f>=3?'Avançado':f>=1?'Informado':'Iniciado';}
 function caseFor(){
   if(D.dorKey==='protecao')return{p:'quando Lojas Americanas desabou, quem estava com a estrutura montada preservou o capital, conforme os parâmetros da operação. É esse chão que a proteção pode te dar.'};
@@ -416,16 +423,16 @@ function renderUnqualified(arch){
       <div class="bd-row"><i class="ti ti-trending-up"></i><span>O melhor caminho por enquanto é continuar construindo patrimônio com consistência.</span></div>
       <div class="bd-row"><i class="ti ti-door-enter"></i><span>Quando cruzar os R$ 100 mil, essas estruturas passam a fazer muito sentido — e a porta vai estar aberta.</span></div>
     </div>
-    ${D.idx.T1===1?`<div class="nurture" id="nurture">
-      <h4><i class="ti ti-bell-ringing" style="font-size:16px" aria-hidden="true"></i> Você está mais perto do que parece</h4>
-      <p>Na sua faixa, falta pouco. Deixa seu e-mail que a Focus te manda conteúdo pra acelerar o caminho até os R$ 100 mil — e te avisa quando as estruturas fizerem sentido pra você.</p>
+    <div class="nurture" id="nurture">
+      <h4><i class="ti ti-bell-ringing" style="font-size:16px" aria-hidden="true"></i> Quer que a Focus te avise quando fizer sentido?</h4>
+      <p>Deixa seu e-mail. Você recebe conteúdo pra acelerar o caminho até os R$ 100 mil — e um aviso quando as estruturas fizerem sentido pra você.</p>
       <label for="nu-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
       <input type="email" id="nu-email" placeholder="Seu melhor e-mail" inputmode="email" autocomplete="email" aria-describedby="nu-err">
       <div class="uerr" id="nu-err" role="alert">Informe um e-mail válido</div>
       <label class="consent"><input type="checkbox" id="nu-consent"><span>Autorizo o envio de conteúdos da Focus Invest e concordo com a <a href="https://focusinvestimentos.com/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD).</span></label>
       <div class="uerr" id="nu-cerr" role="alert">É preciso autorizar para receber os conteúdos</div>
       <button class="btn-gold" onclick="QZ_nurture()">Quero ser avisado <i class="ti ti-bell" style="font-size:15px" aria-hidden="true"></i></button>
-    </div>`:''}
+    </div>
     <div class="ctawrap" style="display:flex;justify-content:center;margin:2px 0 6px"><button class="btn-gold" onclick="QZ_video()"><i class="ti ti-player-play" style="font-size:15px"></i> Conhecer as operações estruturadas</button></div>
     <div class="antihype">Aqui ninguém promete retorno nem risco zero de verdade. A gente mostra como controlar o risco, com método.</div>
     <div class="cdisc">Material publicitário e educativo — não constitui recomendação nem análise de valores mobiliários. Investimentos em renda variável e derivativos envolvem riscos; resultados passados não garantem resultados futuros.</div>
@@ -532,7 +539,7 @@ window.QZ_unlock=()=>{
   if(!ok){if(firstBad)try{$(firstBad).focus();}catch(e){}return;}
   lead={name:n,phone:normPhone(p),phoneRaw:p,email:em,consent:true};
   const lc0=$('lockedc');if(lc0){lc0.removeAttribute('inert');lc0.removeAttribute('aria-hidden');}
-  captureLead({nome:lead.name,whatsapp:lead.phone,email:lead.email,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,score:R.score,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
+  captureLead({nome:lead.name,whatsapp:lead.phone,email:lead.email,consentimento_lgpd:true,perfil:R.tier,arquetipo:archetype().name,dor:D.dorKey,objetivo:OBJG[D.idx.TG??0],score:R.score,ticket:TKL[D.idx.T4??0],horario_contato:HORL[D.idx.T5??0],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas'});
   const u=$('unlock');if(u){u.style.transition='opacity .35s';u.style.opacity='0';setTimeout(()=>u.remove(),350);}
   $('lockedc').classList.remove('blurred');
   const nm=lead.name.split(' ')[0];
@@ -544,11 +551,11 @@ window.QZ_unlock=()=>{
   if(!res.querySelector('.botrow')){const bd=document.createElement('div');bd.className='botrow';bd.innerHTML=`<button class="discreet" onclick="QZ_editar()"><i class="ti ti-arrow-back-up" style="font-size:13px;vertical-align:-2px"></i> Voltar e ajustar</button><button class="discreet" onclick="QZ_save()"><i class="ti ti-download" style="font-size:13px;vertical-align:-2px"></i> Salvar diagnóstico</button><button class="discreet" onclick="QZ_reset()">Refazer</button>`;res.appendChild(bd);}
   setTimeout(ph,450);
 };
-function reportParams(){return new URLSearchParams({n:(lead.name||'Investidor').trim().split(/\s+/)[0],tier:R.tier,dor:D.dorKey,sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),ti:String(D.idx.T5??3),fam:String(famVal())}).toString();}
+function reportParams(){return new URLSearchParams({n:(lead.name||'Investidor').trim().split(/\s+/)[0],tier:R.tier,dor:D.dorKey,og:String(D.idx.TG??0),sc:String(R?R.score:0),ci:String(D.idx.T1??0),ca:String(D.idx.T4??0),ei:String(D.idx.T2??0),ai:String(D.idx.T3??0),fam:String(famVal())}).toString();}
 window.QZ_report=()=>{window.open('relatorio.html?'+reportParams(),'_blank');};
 window.QZ_wa=()=>{const nm=(lead.name||'Investidor').split(' ')[0];const arch=archetype().name;const msg=encodeURIComponent(`Olá! Fiz o diagnóstico de operações estruturadas. Meu perfil: ${arch}. Sou o(a) ${nm} e quero receber minha análise completa.`);window.open('https://wa.me/'+WA_TEAM+'?text='+msg,'_blank');};
 window.QZ_go=perfil=>{
-  const params={n:lead.name||'Investidor',w:lead.phone||'',e:'',p:perfil,tk:TKL[D.idx.T4??0],tm:TML[D.idx.T5??3],dor:D.dorKey,sc:String(R?R.score:0)};
+  const params={n:lead.name||'Investidor',w:lead.phone||'',e:'',p:perfil,tk:TKL[D.idx.T4??0],hc:HORL[D.idx.T5??0],dor:D.dorKey,sc:String(R?R.score:0)};
   location.href='agendamento.html?'+new URLSearchParams(params).toString();
 };
 window.QZ_video=()=>{window.open('https://focusinvestimentos.com/estruturadas/','_blank');};
@@ -559,7 +566,7 @@ window.QZ_nurture=()=>{
   if(!emailValid(em)){$('nu-err').style.display='block';$('nu-email').setAttribute('aria-invalid','true');ok=false;firstBad='nu-email';}else{$('nu-email').removeAttribute('aria-invalid');}
   if(!$('nu-consent').checked){$('nu-cerr').style.display='block';ok=false;firstBad=firstBad||'nu-consent';}
   if(!ok){if(firstBad)try{$(firstBad).focus();}catch(e){}return;}
-  captureLead({nome:'',whatsapp:'',email:em,consentimento_lgpd:true,perfil:'nutricao',arquetipo:archetype().name,dor:D.dorKey,score:R?R.score:0,ticket:TKL[D.idx.T4??0],timing:TML[D.idx.T5??3],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas_nutricao'});
+  captureLead({nome:'',whatsapp:'',email:em,consentimento_lgpd:true,perfil:'nutricao',arquetipo:archetype().name,dor:D.dorKey,objetivo:OBJG[D.idx.TG??0],score:R?R.score:0,ticket:TKL[D.idx.T4??0],patrimonio:CAPL[D.idx.T1??0],origem:'quiz_estruturadas_nutricao'});
   $('nurture').innerHTML=`<div class="nurture-ok"><i class="ti ti-circle-check" aria-hidden="true"></i><span><b>Combinado.</b> Quando as estruturas fizerem sentido pro seu momento, você vai ser o primeiro a saber. Enquanto isso, chega conteúdo bom por e-mail — sem spam.</span></div>`;
   ph();
 };
