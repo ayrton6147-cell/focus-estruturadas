@@ -65,11 +65,19 @@ O `payload` já vem pronto:
   "nome": "...", "whatsapp": "+5551999999999", "email": "...", "consentimento_lgpd": true,
   "perfil": "prioritario|qualificado|aquecendo|construcao",
   "arquetipo": "O Construtor Protegido",
-  "dor": "protecao", "score": 92,
-  "ticket": "R$ 150–500 mil", "timing": "imediato",
+  "dor": "protecao", "objetivo": "Proteção", "score": 92,
+  "ticket": "R$ 150–500 mil", "horario_contato": "De manhã",
   "patrimonio": "R$ 100–500 mil", "origem": "quiz_estruturadas"
 }
 ```
+
+- `objetivo`: Ganho de capital · Renda passiva · Sucessão patrimonial · Proteção
+- `horario_contato`: De manhã · De tarde · De noite · A combinar
+- `patrimonio`: Menos de R$ 100 mil · R$ 100–500 mil · R$ 500 mil–1 mi · Acima de R$ 1 mi
+
+**Nutrição (abaixo de R$ 100 mil):** o lead pode deixar só o e-mail. O evento usa
+`origem: "quiz_estruturadas_nutricao"` e `perfil: "nutricao"`, com nome e WhatsApp
+vazios e sem `horario_contato`. Trate como lista de conteúdo, não como lead comercial.
 
 Para conectar o RD Station, edite **um único ponto** em `index.html` — a função
 `captureLead()` (bloco comentado "PONTO DE INTEGRAÇÃO — CRM / RD STATION"). Opções:

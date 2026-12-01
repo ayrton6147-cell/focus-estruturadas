@@ -37,7 +37,7 @@ institucional, minimalista — referência: focusinvestimentos.com/calculadorade
 - **9 toques:** T0 dor · TG objetivo (ganho/renda/sucessão/proteção) · T1 patrimônio · T2 experiência · T3 assessor · T4 alocável · T5 **horário de contato** (não é mais "quando começar") · T6/T7 crença.
 - **Intenção** (peso 0,40 no score) agora vem da **T7** (`intVal()`), não do timing — o timing virou horário de contato operacional.
 - **Desqualificado:** mensagem honesta + diagnóstico breve + vídeo. SEM captura de WhatsApp.
-- **Faixa R$ 50–100k:** opt-in de nutrição (só e-mail + consentimento) — evento separado.
+- **Abaixo de R$ 100k:** opt-in de nutrição (só e-mail + consentimento) para todos — evento separado.
 - **Captura:** nome, WhatsApp E e-mail obrigatórios + checkbox LGPD (curto, 2 frases).
 - Navegação **manual** (Voltar/Avançar) — o André NÃO quer auto-avanço nem toasts sobre as questões.
 - Telefone normalizado para E.164 (`+55DDDNÚMERO`) antes de sair do quiz.
@@ -55,7 +55,7 @@ institucional, minimalista — referência: focusinvestimentos.com/calculadorade
 
 `captureLead(payload)` em `index.html` é o ponto único: dispara `CustomEvent focus:lead`
 + `dataLayer` push. Origens: `quiz_estruturadas` (lead qualificado) e
-`quiz_estruturadas_nutricao` (faixa 50–100k). Eventos de funil: `focus_start`,
+`quiz_estruturadas_nutricao` (abaixo de R$ 100k). Eventos de funil: `focus_start`,
 `focus_step`, `focus_qualificado`, `focus_desqualificado`. Ver `EMBED.md`.
 
 ## Como trabalhar

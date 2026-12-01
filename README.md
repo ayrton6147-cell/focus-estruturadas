@@ -18,9 +18,12 @@ hospedagem estática.
 
 ## Fluxo
 
-1. Lead responde 8 toques (perfil + como pensa).
-2. Vê o resultado (arquétipo + medidores) e, após o consentimento LGPD, libera a
-   recomendação e informa o WhatsApp.
+1. Lead responde 9 toques: dor, objetivo, patrimônio, experiência, assessor,
+   valor alocável, melhor horário para contato e como pensa (2).
+2. Com patrimônio a partir de R$ 100 mil, vê o resultado (arquétipo + necessidade
+   de proteção e familiaridade com estruturadas) e informa nome, WhatsApp e e-mail,
+   com consentimento LGPD, para liberar a análise. Abaixo de R$ 100 mil, recebe um
+   diagnóstico breve e pode deixar o e-mail para receber conteúdo (nutrição).
 3. Recebe a **análise completa** (`relatorio.html`): perfil, estruturas
    recomendadas, cenários e próximos passos — com **baixar PDF** e **WhatsApp**
    do time da Focus (5551 95107857).
